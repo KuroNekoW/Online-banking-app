@@ -47,4 +47,15 @@ class UserModel {
 
   bool get isActive => status == 'active';
   bool get isAdmin => roles.contains('ADMIN');
+
+  UserModel copyWith({String? fullName, String? email}) => UserModel(
+        id: id,
+        email: email ?? this.email,
+        phone: phone,
+        username: username,
+        fullName: fullName ?? this.fullName,
+        status: status,
+        roles: roles,
+        lastLoginAt: lastLoginAt,
+      );
 }

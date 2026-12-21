@@ -8,6 +8,7 @@ import '../../widgets/status_badge.dart';
 import '../auth/login_screen.dart';
 import '../beneficiaries/beneficiary_list_screen.dart';
 import 'change_password_screen.dart';
+import 'edit_profile_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -207,6 +208,18 @@ class ProfileScreen extends StatelessWidget {
               const SizedBox(height: 24),
 
               // Menu Items
+              _buildMenuItem(
+                icon: Icons.edit_outlined,
+                title: 'Chỉnh sửa hồ sơ',
+                subtitle: 'Cập nhật họ và tên',
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (_) => const EditProfileScreen()),
+                  );
+                },
+              ),
+
               _buildMenuItem(
                 icon: Icons.contacts_outlined,
                 title: 'Danh bạ người thụ hưởng',

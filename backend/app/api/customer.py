@@ -1,5 +1,6 @@
 from datetime import date, datetime, time, timedelta, timezone
 from decimal import Decimal
+from typing import Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
@@ -7,9 +8,24 @@ from sqlalchemy import func
 from sqlalchemy.orm import Session, selectinload
 
 from app.api.deps import get_current_user
-from app.db.models import Account, Beneficiary, Notification, Transaction, TransactionEntry, TransactionStatus, User
+from app.db.models import (
+    Account,
+    AuditLog,
+    Beneficiary,
+    Notification,
+    Transaction,
+    TransactionEntry,
+    TransactionStatus,
+    Transfer,
+    User,
+    OtpChallenge,
+    OtpPurpose,
+    OtpStatus,
+)
 from app.db.session import get_db
-from app.schemas.banking import AccountResponse, BeneficiaryInput, ProfileUpdate
+from app.schemas.auth import ChallengeResponse
+from app.schemas.banking import AccountResponse, BeneficiaryInput, ProfileEmailChange, ProfileEmailChangeConfirm, ProfileUpdate
+from app.services.otp import create_otp, verify_otp
 
 router = APIRouter(tags=["customer"])
 
@@ -40,8 +56,69 @@ def get_profile(current_user: User = Depends(get_current_user)) -> dict:
 
 @router.patch("/profile")
 def update_profile(payload: ProfileUpdate, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)) -> dict:
+    if payload.full_name is None:
+        raise HTTPException(status_code=400, detail="No profile fields were provided")
     if payload.full_name is not None:
         current_user.full_name = payload.full_name
+    db.commit()
+    return get_profile(current_user)
+
+
+@router.post("/profile/email-change", response_model=ChallengeResponse, status_code=status.HTTP_202_ACCEPTED)
+def request_profile_email_change(
+    payload: ProfileEmailChange,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> ChallengeResponse:
+    new_email = str(payload.email).strip().lower()
+    if new_email == current_user.email.lower():
+        raise HTTPException(status_code=400, detail="New email must differ from the current email")
+    if db.query(User).filter(User.email == new_email).first():
+        raise HTTPException(status_code=409, detail="Email is already registered")
+    challenge = create_otp(
+        db,
+        OtpPurpose.profile_change,
+        new_email,
+        user_id=current_user.id,
+        pending_email=new_email,
+    )
+    db.commit()
+    return ChallengeResponse(
+        challenge_id=challenge.id,
+        expires_at=challenge.expires_at,
+        message="Verification code sent to the new email address",
+    )
+
+
+@router.post("/profile/email-change/confirm")
+def confirm_profile_email_change(
+    payload: ProfileEmailChangeConfirm,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> dict:
+    challenge = db.query(OtpChallenge).filter(
+        OtpChallenge.id == payload.challenge_id,
+        OtpChallenge.user_id == current_user.id,
+        OtpChallenge.purpose == OtpPurpose.profile_change,
+    ).with_for_update().first()
+    if challenge is None or not challenge.pending_email:
+        raise HTTPException(status_code=400, detail="Invalid or expired email change request")
+    verified = verify_otp(db, challenge.id, payload.code, OtpPurpose.profile_change)
+    new_email = challenge.pending_email
+    existing = db.query(User).filter(User.email == new_email, User.id != current_user.id).first()
+    if existing:
+        raise HTTPException(status_code=409, detail="Email is already registered")
+    previous_email = current_user.email
+    current_user.email = new_email
+    verified.status = OtpStatus.consumed
+    verified.consumed_at = datetime.now(timezone.utc)
+    db.add(AuditLog(
+        actor_user_id=current_user.id,
+        action="profile.email_change",
+        target_type="user",
+        target_id=current_user.id,
+        metadata_={"previous_email": previous_email, "new_email": new_email},
+    ))
     db.commit()
     return get_profile(current_user)
 
@@ -134,7 +211,16 @@ def mark_notification_read(notification_id: UUID, current_user: User = Depends(g
 
 
 @router.get("/transactions")
-def list_transactions(account_id: UUID | None = None, start_date: date | None = None, end_date: date | None = None, page: int = Query(default=1, ge=1), page_size: int = Query(default=20, ge=1, le=100), current_user: User = Depends(get_current_user), db: Session = Depends(get_db)) -> dict:
+def list_transactions(
+    account_id: UUID | None = None,
+    start_date: date | None = None,
+    end_date: date | None = None,
+    direction: Literal["credit", "debit"] | None = None,
+    page: int = Query(default=1, ge=1),
+    page_size: int = Query(default=20, ge=1, le=100),
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> dict:
     if start_date and end_date and start_date > end_date:
         raise HTTPException(status_code=400, detail="Start date must not be after end date")
     accounts = db.query(Account.id).filter(Account.owner_id == current_user.id)
@@ -153,6 +239,10 @@ def list_transactions(account_id: UUID | None = None, start_date: date | None = 
         query = query.filter(Transaction.created_at >= datetime.combine(start_date, time.min, vietnam_tz))
     if end_date:
         query = query.filter(Transaction.created_at < datetime.combine(end_date + timedelta(days=1), time.min, vietnam_tz))
+    if direction == "credit":
+        query = query.filter(TransactionEntry.account_id.in_(accounts), TransactionEntry.amount > 0)
+    elif direction == "debit":
+        query = query.filter(TransactionEntry.account_id.in_(accounts), TransactionEntry.amount < 0)
     total = query.count()
     items = query.order_by(Transaction.created_at.desc()).offset((page - 1) * page_size).limit(page_size).all()
     return {"page": page, "page_size": page_size, "total": total, "items": [serialize_transaction(item) for item in items]}
@@ -175,8 +265,50 @@ def serialize_transaction(transaction: Transaction) -> dict:
 
 
 @router.get("/transactions/{transaction_id}", response_model=None)
-def transaction_detail(transaction_id: UUID, current_user: User = Depends(get_current_user), db: Session = Depends(get_db)) -> dict:
-    transaction = db.query(Transaction).options(selectinload(Transaction.entries)).filter(Transaction.id == transaction_id).first()
-    if transaction is None or not any(entry.account_id in {a.id for a in current_user.accounts} for entry in transaction.entries):
+def transaction_detail(
+    transaction_id: UUID,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> dict:
+    transaction = (
+        db.query(Transaction)
+        .options(selectinload(Transaction.entries))
+        .filter(Transaction.id == transaction_id)
+        .first()
+    )
+    if transaction is None:
         raise HTTPException(status_code=404, detail="Transaction not found")
-    return serialize_transaction(transaction)
+    owned_accounts = {account.id: account for account in current_user.accounts}
+    owned_entries = [entry for entry in transaction.entries if entry.account_id in owned_accounts]
+    if not owned_entries:
+        raise HTTPException(status_code=404, detail="Transaction not found")
+
+    own_entry = owned_entries[0]
+    counterparty = next(
+        (entry for entry in transaction.entries if entry.id != own_entry.id),
+        None,
+    )
+    counterparty_details = None
+    if counterparty is not None:
+        counterparty_account = db.get(Account, counterparty.account_id)
+        if counterparty_account is not None:
+            counterparty_owner = db.get(User, counterparty_account.owner_id)
+            is_owned_account = counterparty_account.id in owned_accounts
+            counterparty_number = counterparty_account.account_number
+            counterparty_details = {
+                "name": counterparty_owner.full_name if counterparty_owner else None,
+                "account_number": counterparty_number if is_owned_account else None,
+                "account_number_masked": (
+                    None if is_owned_account else f"••••{counterparty_number[-4:]}"
+                ),
+            }
+
+    transfer = db.get(Transfer, transaction.transfer_id) if transaction.transfer_id else None
+    transaction_type = f"{transfer.type.value}_transfer" if transfer else "ledger"
+    return serialize_transaction(transaction) | {
+        "amount": abs(own_entry.amount),
+        "direction": "credit" if own_entry.amount > 0 else "debit",
+        "account_number": owned_accounts[own_entry.account_id].account_number,
+        "transaction_type": transaction_type,
+        "counterparty": counterparty_details,
+    }

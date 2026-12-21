@@ -44,6 +44,23 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
     }
   }
 
+  String get _directionLabel => _transaction?.direction == 'credit'
+      ? 'Tiền vào'
+      : _transaction?.direction == 'debit'
+          ? 'Tiền ra'
+          : 'Giao dịch';
+
+  String get _transactionTypeLabel {
+    switch (_transaction?.transactionType) {
+      case 'internal_transfer':
+        return 'Chuyển khoản nội bộ';
+      case 'interbank_transfer':
+        return 'Chuyển khoản liên ngân hàng';
+      default:
+        return 'Giao dịch sổ cái';
+    }
+  }
+
   Widget _buildRow(String label, String value) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 8),
@@ -77,7 +94,29 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
       body: _isLoading
           ? const Center(child: CircularProgressIndicator())
           : _errorMessage != null
-              ? Center(child: Text(_errorMessage!))
+              ? Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 24),
+                        child: Text(_errorMessage!, textAlign: TextAlign.center),
+                      ),
+                      const SizedBox(height: 12),
+                      OutlinedButton.icon(
+                        onPressed: () {
+                          setState(() {
+                            _isLoading = true;
+                            _errorMessage = null;
+                          });
+                          _loadDetail();
+                        },
+                        icon: const Icon(Icons.refresh),
+                        label: const Text('Thử tải lại'),
+                      ),
+                    ],
+                  ),
+                )
               : SingleChildScrollView(
                   padding: const EdgeInsets.all(20),
                   child: Column(
@@ -98,6 +137,38 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                         ),
                         child: Column(
                           children: [
+                            Icon(
+                              _transaction!.direction == 'credit'
+                                  ? Icons.arrow_downward_rounded
+                                  : Icons.arrow_upward_rounded,
+                              size: 34,
+                              color: _transaction!.direction == 'credit'
+                                  ? AppColors.success
+                                  : AppColors.error,
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              _directionLabel,
+                              style: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700,
+                                color: AppColors.textPrimary,
+                              ),
+                            ),
+                            if (_transaction!.amount != null) ...[
+                              const SizedBox(height: 5),
+                              Text(
+                                '${_transaction!.direction == 'credit' ? '+' : '-'}${Formatters.formatCurrency(_transaction!.amount!)}',
+                                style: TextStyle(
+                                  fontSize: 25,
+                                  fontWeight: FontWeight.bold,
+                                  color: _transaction!.direction == 'credit'
+                                      ? AppColors.success
+                                      : AppColors.error,
+                                ),
+                              ),
+                            ],
+                            const SizedBox(height: 14),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
@@ -114,6 +185,9 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                                 'Thời gian tạo',
                                 Formatters.formatDateTime(
                                     _transaction!.createdAt)),
+                            if (_transaction!.transactionType != null)
+                              _buildRow('Loại giao dịch',
+                                  _transactionTypeLabel),
                             if (_transaction!.postedAt != null)
                               _buildRow(
                                   'Thời gian đăng sổ (Posted)',
@@ -123,6 +197,17 @@ class _TransactionDetailScreenState extends State<TransactionDetailScreen> {
                                 'Nội dung',
                                 _transaction!.description ??
                                     'Giao dịch chuyển khoản'),
+                            if (_transaction!.accountNumber != null)
+                              _buildRow('Tài khoản của bạn',
+                                  _transaction!.accountNumber!),
+                            if (_transaction!.counterpartyName != null)
+                              _buildRow('Đối tác',
+                                  _transaction!.counterpartyName!),
+                            if (_transaction!.counterpartyAccountNumber != null ||
+                                _transaction!.counterpartyAccountNumberMasked != null)
+                              _buildRow('Tài khoản đối tác',
+                                  _transaction!.counterpartyAccountNumber ??
+                                      _transaction!.counterpartyAccountNumberMasked!),
                           ],
                         ),
                       ),

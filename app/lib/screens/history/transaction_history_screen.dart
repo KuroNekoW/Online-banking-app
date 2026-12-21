@@ -43,6 +43,7 @@ class TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
         accountId: accountId,
         startDate: _startDate,
         endDate: _endDate,
+        direction: _filter == 'ALL' ? null : _filter.toLowerCase(),
         page: page,
         pageSize: 20,
       );
@@ -133,19 +134,6 @@ class TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
     );
   }
 
-  List<TransactionModel> _getFilteredTransactions() {
-    final accountId = context.read<BankingProvider>().selectedAccount?.id;
-    if (_filter == 'ALL') return _transactions;
-    if (_filter == 'CREDIT') {
-      return _transactions
-          .where((t) => t.getAmountForAccount(accountId) > 0)
-          .toList();
-    }
-    return _transactions
-        .where((t) => t.getAmountForAccount(accountId) < 0)
-        .toList();
-  }
-
   Widget _buildFilterChip(String label, String value) {
     final isSelected = _filter == value;
     return ChoiceChip(
@@ -164,10 +152,9 @@ class TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
             color: isSelected ? AppColors.primary : AppColors.divider),
       ),
       onSelected: (selected) {
-        if (selected) {
-          setState(() {
-            _filter = value;
-          });
+        if (selected && _filter != value) {
+          setState(() => _filter = value);
+          _loadTransactions(page: 1, refresh: true);
         }
       },
     );
@@ -176,7 +163,7 @@ class TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
   @override
   Widget build(BuildContext context) {
     final account = context.watch<BankingProvider>().selectedAccount;
-    final filtered = _getFilteredTransactions();
+    final filtered = _transactions;
 
     return Scaffold(
       appBar: AppBar(

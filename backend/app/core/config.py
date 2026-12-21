@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     access_token_minutes: int = 15
     refresh_token_days: int = 7
+    max_failed_login_attempts: int = 5
     otp_expiry_minutes: int = 5
     otp_max_attempts: int = 5
     otp_resend_cooldown_seconds: int = 30

@@ -17,7 +17,7 @@ def _add_posted_transaction(
     transaction = Transaction(
         idempotency_key=uuid4(),
         reference=reference,
-        status=TransactionStatus.posted,
+        status=TransactionStatus.pending,
         description=reference,
         created_at=created_at,
         posted_at=created_at,
@@ -36,12 +36,92 @@ def _add_posted_transaction(
             amount=Decimal("-10"),
         ),
     ])
+    db.commit()
+    transaction.status = TransactionStatus.posted
+    db.commit()
     return transaction
 
 
 def test_customer_cannot_read_another_customers_account(client, customers):
     response = client.get(f"/accounts/{customers['bob_account'].id}", headers=customers["alice_headers"])
     assert response.status_code == 404
+
+
+def test_customer_can_update_profile_name(client, customers):
+    response = client.patch(
+        "/profile",
+        headers=customers["alice_headers"],
+        json={"full_name": "  Alice   Updated  "},
+    )
+
+    assert response.status_code == 200, response.text
+    assert response.json()["full_name"] == "Alice Updated"
+
+
+def test_profile_update_rejects_blank_name(client, customers):
+    response = client.patch(
+        "/profile",
+        headers=customers["alice_headers"],
+        json={"full_name": "   "},
+    )
+
+    assert response.status_code == 422
+
+
+def test_profile_update_rejects_empty_patch(client, customers):
+    response = client.patch(
+        "/profile", headers=customers["alice_headers"], json={}
+    )
+
+    assert response.status_code == 400
+
+
+def test_profile_email_changes_only_after_matching_otp(client, customers, fake_otp):
+    requested = client.post(
+        "/profile/email-change",
+        headers=customers["alice_headers"],
+        json={"email": "alice.updated@example.test"},
+    )
+    assert requested.status_code == 202, requested.text
+    challenge_id = requested.json()["challenge_id"]
+    before_verification = client.get("/profile", headers=customers["alice_headers"])
+    assert before_verification.json()["email"] == "alice@example.com"
+
+    confirmed = client.post(
+        "/profile/email-change/confirm",
+        headers=customers["alice_headers"],
+        json={"challenge_id": challenge_id, "code": fake_otp["alice.updated@example.test"]},
+    )
+
+    assert confirmed.status_code == 200, confirmed.text
+    assert confirmed.json()["email"] == "alice.updated@example.test"
+
+
+def test_profile_email_change_rejects_duplicate_email(client, customers):
+    response = client.post(
+        "/profile/email-change",
+        headers=customers["alice_headers"],
+        json={"email": customers["bob"].email},
+    )
+
+    assert response.status_code == 409
+
+
+def test_profile_email_change_challenge_is_bound_to_user(client, customers, fake_otp):
+    requested = client.post(
+        "/profile/email-change",
+        headers=customers["alice_headers"],
+        json={"email": "alice.updated@example.test"},
+    )
+    challenge_id = requested.json()["challenge_id"]
+
+    response = client.post(
+        "/profile/email-change/confirm",
+        headers=customers["bob_headers"],
+        json={"challenge_id": challenge_id, "code": fake_otp["alice.updated@example.test"]},
+    )
+
+    assert response.status_code == 400
 
 
 def test_beneficiary_is_scoped_to_owner(client, customers):

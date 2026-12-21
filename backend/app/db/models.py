@@ -211,11 +211,16 @@ class Beneficiary(Base):
 
 class Transfer(Base):
     __tablename__ = "transfers"
-    __table_args__ = {"schema": "banking"}
+    __table_args__ = (
+        UniqueConstraint("customer_id", "idempotency_key", name="uq_transfer_customer_idempotency"),
+        {"schema": "banking"},
+    )
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     customer_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("banking.users.id"), nullable=False, index=True)
     source_account_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("banking.accounts.id"), nullable=False)
     destination_account_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("banking.accounts.id"))
+    destination_account_number: Mapped[str | None] = mapped_column(String(34))
+    destination_bank_code: Mapped[str | None] = mapped_column(String(32))
     beneficiary_id: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("banking.beneficiaries.id"))
     type: Mapped[TransferType] = mapped_column(Enum(TransferType, name="transfer_type", schema="banking"), nullable=False)
     status: Mapped[TransferStatus] = mapped_column(Enum(TransferStatus, name="transfer_status", schema="banking"), nullable=False, default=TransferStatus.draft)
@@ -245,6 +250,7 @@ class OtpChallenge(Base):
     status: Mapped[OtpStatus] = mapped_column(Enum(OtpStatus, name="otp_status", schema="banking"), nullable=False, default=OtpStatus.created)
     delivery_channel: Mapped[str] = mapped_column(String(16), nullable=False)
     destination_masked: Mapped[str] = mapped_column(String(320), nullable=False)
+    pending_email: Mapped[str | None] = mapped_column(String(320))
     code_hash: Mapped[str] = mapped_column(String(255), nullable=False)
     attempt_count: Mapped[int] = mapped_column(SmallInteger, nullable=False, default=0)
     max_attempts: Mapped[int] = mapped_column(SmallInteger, nullable=False, default=5)

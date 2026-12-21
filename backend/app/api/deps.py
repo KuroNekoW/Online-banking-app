@@ -1,5 +1,5 @@
 import uuid
-from collections.abc import Callable
+from datetime import datetime, timezone
 
 import jwt
 from fastapi import Depends, HTTPException, status
@@ -20,6 +20,24 @@ def get_current_user(
     unauthorized = HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid or expired access token", headers={"WWW-Authenticate": "Bearer"})
     if credentials is None:
         raise unauthorized
+    return _get_user_from_token(credentials, db, unauthorized)
+
+
+def get_optional_current_user(
+    credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
+    db: Session = Depends(get_db),
+) -> User | None:
+    if credentials is None:
+        return None
+    unauthorized = HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid or expired access token", headers={"WWW-Authenticate": "Bearer"})
+    return _get_user_from_token(credentials, db, unauthorized)
+
+
+def _get_user_from_token(
+    credentials: HTTPAuthorizationCredentials,
+    db: Session,
+    unauthorized: HTTPException,
+) -> User:
     try:
         payload = decode_access_token(credentials.credentials)
         user_id = uuid.UUID(payload["sub"])
@@ -29,7 +47,14 @@ def get_current_user(
 
     session = db.get(AuthSession, session_id)
     user = db.query(User).options(joinedload(User.roles)).filter(User.id == user_id).first()
-    if session is None or session.user_id != user_id or session.revoked_at is not None or user is None or user.status != UserStatus.active:
+    if (
+        session is None
+        or session.user_id != user_id
+        or session.revoked_at is not None
+        or session.expires_at <= datetime.now(timezone.utc)
+        or user is None
+        or user.status != UserStatus.active
+    ):
         raise unauthorized
     return user
 

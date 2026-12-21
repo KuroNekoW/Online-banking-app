@@ -22,6 +22,25 @@ class BankingService {
     return UserModel.fromJson(Map<String, dynamic>.from(response));
   }
 
+  static Future<String> requestEmailChange(String email) async {
+    final response = await ApiClient.post(
+      '${ApiConstants.profile}/email-change',
+      body: {'email': email.trim()},
+    );
+    return response['challenge_id'] as String;
+  }
+
+  static Future<UserModel> confirmEmailChange({
+    required String challengeId,
+    required String code,
+  }) async {
+    final response = await ApiClient.post(
+      '${ApiConstants.profile}/email-change/confirm',
+      body: {'challenge_id': challengeId, 'code': code},
+    );
+    return UserModel.fromJson(Map<String, dynamic>.from(response));
+  }
+
   /// Get list of bank accounts owned by user
   static Future<List<AccountModel>> getAccounts() async {
     final response = await ApiClient.get(ApiConstants.accounts);
@@ -100,6 +119,7 @@ class BankingService {
     String? accountId,
     DateTime? startDate,
     DateTime? endDate,
+    String? direction,
     int page = 1,
     int pageSize = 20,
   }) async {
@@ -115,6 +135,9 @@ class BankingService {
     }
     if (endDate != null) {
       queryParams['end_date'] = _dateParameter(endDate);
+    }
+    if (direction != null && direction.isNotEmpty) {
+      queryParams['direction'] = direction;
     }
 
     final response = await ApiClient.get(

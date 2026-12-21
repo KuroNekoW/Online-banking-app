@@ -26,6 +26,13 @@ class TransactionModel {
   final DateTime createdAt;
   final DateTime? postedAt;
   final List<TransactionEntryModel> entries;
+  final double? amount;
+  final String? direction;
+  final String? accountNumber;
+  final String? transactionType;
+  final String? counterpartyName;
+  final String? counterpartyAccountNumber;
+  final String? counterpartyAccountNumberMasked;
 
   TransactionModel({
     required this.id,
@@ -35,6 +42,13 @@ class TransactionModel {
     required this.createdAt,
     this.postedAt,
     this.entries = const [],
+    this.amount,
+    this.direction,
+    this.accountNumber,
+    this.transactionType,
+    this.counterpartyName,
+    this.counterpartyAccountNumber,
+    this.counterpartyAccountNumberMasked,
   });
 
   factory TransactionModel.fromJson(Map<String, dynamic> json) {
@@ -49,6 +63,18 @@ class TransactionModel {
               ?.map((e) => TransactionEntryModel.fromJson(e as Map<String, dynamic>))
               .toList() ??
           [],
+      amount: json['amount'] == null
+          ? null
+          : double.tryParse(json['amount'].toString()),
+      direction: json['direction'] as String?,
+      accountNumber: json['account_number'] as String?,
+      transactionType: json['transaction_type'] as String?,
+      counterpartyName:
+          (json['counterparty'] as Map<String, dynamic>?)?['name'] as String?,
+      counterpartyAccountNumber:
+          (json['counterparty'] as Map<String, dynamic>?)?['account_number'] as String?,
+      counterpartyAccountNumberMasked:
+          (json['counterparty'] as Map<String, dynamic>?)?['account_number_masked'] as String?,
     );
   }
 
