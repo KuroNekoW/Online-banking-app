@@ -65,17 +65,24 @@ class TransactionTile extends StatelessWidget {
               children: [
                 Text(
                   Formatters.formatDateTime(transaction.createdAt),
+                  maxLines: 1,
+                  softWrap: false,
                   style: const TextStyle(
                     fontSize: 12,
                     color: AppColors.textSecondary,
                   ),
                 ),
                 const SizedBox(width: 8),
-                Text(
-                  '• ${transaction.reference}',
-                  style: const TextStyle(
-                    fontSize: 11,
-                    color: AppColors.textMuted,
+                Expanded(
+                  child: Text(
+                    '• ${transaction.reference}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    softWrap: false,
+                    style: const TextStyle(
+                      fontSize: 11,
+                      color: AppColors.textMuted,
+                    ),
                   ),
                 ),
               ],
@@ -83,6 +90,9 @@ class TransactionTile extends StatelessWidget {
           ),
           trailing: Text(
             '${isCredit ? "+" : "-"}${Formatters.formatCurrency(absAmount)}',
+            maxLines: 1,
+            softWrap: false,
+            overflow: TextOverflow.ellipsis,
             style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.bold,

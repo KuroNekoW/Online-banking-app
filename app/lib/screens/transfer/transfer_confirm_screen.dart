@@ -5,6 +5,7 @@ import '../../models/transfer_model.dart';
 import '../../services/transfer_service.dart';
 import '../../widgets/custom_button.dart';
 import 'transfer_otp_screen.dart';
+import 'transfer_success_screen.dart';
 
 class TransferConfirmScreen extends StatefulWidget {
   final TransferModel transfer;
@@ -45,10 +46,23 @@ class _TransferConfirmScreenState extends State<TransferConfirmScreen> {
           ),
         );
       } else {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-              content: Text(res['message'] ?? 'Giao dịch đã được xác nhận')),
-        );
+        final transfer = res['transfer'] as TransferModel;
+        if (transfer.isCompleted || transfer.isPendingExternal) {
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(
+              builder: (_) => TransferSuccessScreen(
+                transfer: transfer,
+                destinationAccountNumber: widget.destinationAccountNumber,
+                destinationBankName: widget.destinationBankName,
+              ),
+            ),
+          );
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(res['message'] ?? 'Giao dịch đã được xác nhận')),
+          );
+        }
       }
     } catch (e) {
       if (!mounted) return;

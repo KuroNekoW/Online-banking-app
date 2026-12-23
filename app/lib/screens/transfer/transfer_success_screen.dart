@@ -5,6 +5,7 @@ import '../../core/utils/formatters.dart';
 import '../../models/transfer_model.dart';
 import '../../providers/banking_provider.dart';
 import '../../services/banking_service.dart';
+import '../../services/transfer_service.dart';
 import '../../widgets/custom_button.dart';
 import '../../widgets/status_badge.dart';
 import '../home/main_navigation_screen.dart';
@@ -29,6 +30,28 @@ class TransferSuccessScreen extends StatefulWidget {
 class _TransferSuccessScreenState extends State<TransferSuccessScreen> {
   bool _isSavedBeneficiary = false;
   bool _isSavingBeneficiary = false;
+  bool _isRefreshing = false;
+  TransferModel? _latestTransfer;
+
+  Future<void> _refreshTransfer() async {
+    setState(() => _isRefreshing = true);
+    try {
+      final latest = await TransferService.getTransfer(widget.transfer.id);
+      if (!mounted) return;
+      setState(() => _latestTransfer = latest);
+      if (latest.isCompleted) {
+        await context.read<BankingProvider>().loadDashboard();
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(e.toString()), backgroundColor: AppColors.error),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isRefreshing = false);
+    }
+  }
 
   void _saveBeneficiary() async {
     final nicknameController =
@@ -68,7 +91,9 @@ class _TransferSuccessScreenState extends State<TransferSuccessScreen> {
                   nickname: nicknameController.text.trim(),
                   accountNumber: widget.destinationAccountNumber,
                   accountName: nameController.text.trim(),
-                  bankCode: widget.transfer.isInternal ? null : 'BANK',
+                  bankCode: widget.transfer.isInternal
+                      ? null
+                      : widget.transfer.destinationBankCode,
                 );
                 if (mounted) {
                   await context.read<BankingProvider>().loadBeneficiaries();
@@ -129,8 +154,12 @@ class _TransferSuccessScreenState extends State<TransferSuccessScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final t = widget.transfer;
-    final isPendingExternal = t.status == 'pending_external';
+    final t = _latestTransfer ?? widget.transfer;
+    final isPending = t.status == 'pending_external' ||
+        t.status == 'processing' ||
+        t.status == 'pending_authentication' ||
+        t.status == 'draft';
+    final isFailed = t.status == 'failed' || t.status == 'cancelled';
 
     return WillPopScope(
       onWillPop: () async {
@@ -145,6 +174,19 @@ class _TransferSuccessScreenState extends State<TransferSuccessScreen> {
         appBar: AppBar(
           automaticallyImplyLeading: false,
           title: const Text('Biên lai giao dịch'),
+          actions: [
+            IconButton(
+              tooltip: 'Làm mới trạng thái',
+              onPressed: _isRefreshing ? null : _refreshTransfer,
+              icon: _isRefreshing
+                  ? const SizedBox(
+                      width: 20,
+                      height: 20,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.refresh),
+            ),
+          ],
         ),
         body: SafeArea(
           child: SingleChildScrollView(
@@ -158,28 +200,34 @@ class _TransferSuccessScreenState extends State<TransferSuccessScreen> {
                     width: 76,
                     height: 76,
                     decoration: BoxDecoration(
-                      color: isPendingExternal
+                      color: isPending
                           ? AppColors.warning.withValues(alpha: 0.12)
-                          : AppColors.success.withValues(alpha: 0.12),
+                          : (isFailed
+                              ? AppColors.error.withValues(alpha: 0.12)
+                              : AppColors.success.withValues(alpha: 0.12)),
                       shape: BoxShape.circle,
                     ),
                     child: Icon(
-                      isPendingExternal
+                      isPending
                           ? Icons.hourglass_top
-                          : Icons.check_circle,
+                          : (isFailed ? Icons.error_outline : Icons.check_circle),
                       size: 48,
-                      color: isPendingExternal
+                      color: isPending
                           ? AppColors.warning
-                          : AppColors.success,
+                          : (isFailed ? AppColors.error : AppColors.success),
                     ),
                   ),
                 ),
                 const SizedBox(height: 16),
                 Center(
                   child: Text(
-                    isPendingExternal
-                        ? 'Giao dịch đang xử lý liên ngân hàng'
-                        : 'Chuyển tiền thành công!',
+                    isPending
+                        ? (t.type == 'interbank'
+                            ? 'Giao dịch liên ngân hàng đang xử lý'
+                            : 'Giao dịch đang được xử lý')
+                        : (isFailed
+                            ? 'Giao dịch thất bại'
+                            : 'Chuyển tiền thành công!'),
                     style: const TextStyle(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
@@ -239,6 +287,8 @@ class _TransferSuccessScreenState extends State<TransferSuccessScreen> {
                       _buildRow('Phí giao dịch', '0 ₫'),
                       const Divider(height: 20),
                       _buildRow('Nội dung', t.description ?? 'Chuyen tien'),
+                      if (t.failureMessage != null && t.failureMessage!.isNotEmpty)
+                        _buildRow('Lý do', t.failureMessage!),
                     ],
                   ),
                 ),

@@ -5,6 +5,7 @@ import '../../core/utils/formatters.dart';
 import '../../models/transfer_model.dart';
 import '../../providers/banking_provider.dart';
 import '../../services/transfer_service.dart';
+import '../../services/auth_service.dart';
 import '../../widgets/custom_button.dart';
 import '../../widgets/otp_input_field.dart';
 import '../../widgets/auth_brand_header.dart';
@@ -31,6 +32,27 @@ class TransferOtpScreen extends StatefulWidget {
 class _TransferOtpScreenState extends State<TransferOtpScreen> {
   String _otpCode = '';
   bool _isLoading = false;
+  bool _isResending = false;
+
+  Future<void> _resendOtp() async {
+    setState(() => _isResending = true);
+    try {
+      await AuthService.resendOtp(widget.challengeId);
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Đã gửi mã OTP mới.')),
+        );
+      }
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(e.toString()), backgroundColor: AppColors.error),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isResending = false);
+    }
+  }
 
   void _handleAuthenticate() async {
     if (_otpCode.length < 6) {
@@ -138,6 +160,17 @@ class _TransferOtpScreenState extends State<TransferOtpScreen> {
                   _otpCode = code;
                   _handleAuthenticate();
                 },
+              ),
+              TextButton.icon(
+                onPressed: _isResending || _isLoading ? null : _resendOtp,
+                icon: _isResending
+                    ? const SizedBox(
+                        width: 16,
+                        height: 16,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(Icons.refresh),
+                label: const Text('Gửi lại mã OTP'),
               ),
               const SizedBox(height: 32),
 

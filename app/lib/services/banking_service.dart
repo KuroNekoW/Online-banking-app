@@ -81,6 +81,26 @@ class BankingService {
     return BeneficiaryModel.fromJson(Map<String, dynamic>.from(response));
   }
 
+  /// Update a saved beneficiary. The API verifies ownership and duplicates.
+  static Future<BeneficiaryModel> updateBeneficiary({
+    required String beneficiaryId,
+    required String nickname,
+    required String accountNumber,
+    required String accountName,
+    String? bankCode,
+  }) async {
+    final response = await ApiClient.patch(
+      ApiConstants.beneficiaryDetail(beneficiaryId),
+      body: {
+        'nickname': nickname,
+        'account_number': accountNumber,
+        'account_name': accountName,
+        'bank_code': bankCode,
+      },
+    );
+    return BeneficiaryModel.fromJson(Map<String, dynamic>.from(response));
+  }
+
   /// Delete a beneficiary
   static Future<void> deleteBeneficiary(String beneficiaryId) async {
     await ApiClient.delete(ApiConstants.beneficiaryDetail(beneficiaryId));

@@ -40,6 +40,7 @@ class ApiConstants {
   // Transfer endpoints
   static const String transfers = '/transfers';
   static String transferDetail(String id) => '/transfers/$id';
+  static String transferByReference(String reference) => '/transfers/by-reference/$reference';
   static String transferConfirm(String id) => '/transfers/$id/confirm';
   static String transferAuthenticate(String id) => '/transfers/$id/authenticate';
 }

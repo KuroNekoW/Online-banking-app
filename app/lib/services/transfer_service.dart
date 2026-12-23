@@ -30,7 +30,7 @@ class TransferService {
         'source_account_id': sourceAccountId,
         'destination_account_number': destinationAccountNumber,
         'destination_bank_code': destinationBankCode,
-        'amount': amount,
+        'amount': amount.toInt(),
         'description': description,
         'idempotency_key': key,
       },
@@ -65,6 +65,14 @@ class TransferService {
   /// Get transfer details by ID
   static Future<TransferModel> getTransfer(String transferId) async {
     final response = await ApiClient.get(ApiConstants.transferDetail(transferId));
+    return TransferModel.fromJson(Map<String, dynamic>.from(response));
+  }
+
+  /// Recover a transfer status when the original request timed out or was lost.
+  static Future<TransferModel> getTransferByReference(String reference) async {
+    final response = await ApiClient.get(
+      ApiConstants.transferByReference(Uri.encodeComponent(reference.trim())),
+    );
     return TransferModel.fromJson(Map<String, dynamic>.from(response));
   }
 }
