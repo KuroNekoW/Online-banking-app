@@ -1,0 +1,51 @@
+name: se113-automation
+
+services:
+
+  db:
+    image: postgres:16-alpine
+
+    environment:
+      POSTGRES_USER: qa
+      POSTGRES_PASSWORD: qa
+      POSTGRES_DB: banking_test
+
+    tmpfs:
+      - /var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U qa -d banking_test"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+  test:
+    build: ../backend
+
+    working_dir: /code
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    environment:
+      PYTHONPATH: /code
+      PYTHONUNBUFFERED: "1"
+
+      TEST_DATABASE_URL: postgresql+psycopg://qa:qa@db:5432/banking_test
+
+      SEED_DEMO_DATA: "false"
+
+    volumes:
+      - ./:/qa:ro
+      - ./reports:/qa/reports
+
+    command:
+      - sh
+      - -c
+      - >
+        pip install -q
+        openpyxl==3.1.5
+        pytest-cov==6.0.0
+        &&
+        python /qa/run.py
