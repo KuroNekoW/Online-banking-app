@@ -10,6 +10,7 @@ import '../../services/transfer_service.dart';
 import '../../widgets/custom_button.dart';
 import '../../widgets/custom_text_field.dart';
 import 'transfer_confirm_screen.dart';
+import 'transfer_lookup_screen.dart';
 
 class TransferFormScreen extends StatefulWidget {
   final BeneficiaryModel? initialBeneficiary;
@@ -31,6 +32,7 @@ class _TransferFormScreenState extends State<TransferFormScreen>
   bool _isInterbank = false;
   String? _selectedBankCode = 'VCB';
   bool _isLoading = false;
+  String? _idempotencyKey;
 
   final List<Map<String, String>> _popularBanks = const [
     {'code': 'VCB', 'name': 'Vietcombank'},
@@ -56,6 +58,7 @@ class _TransferFormScreenState extends State<TransferFormScreen>
     _tabController.addListener(() {
       setState(() {
         _isInterbank = _tabController.index == 1;
+        _idempotencyKey = null;
       });
     });
 
@@ -137,6 +140,7 @@ class _TransferFormScreenState extends State<TransferFormScreen>
                       onTap: () {
                         setState(() {
                           _destAccountController.text = item.accountNumber;
+                          _idempotencyKey = null;
                           if (!item.isInternal) {
                             _isInterbank = true;
                             _selectedBankCode = item.bankCode ?? 'VCB';
@@ -200,6 +204,7 @@ class _TransferFormScreenState extends State<TransferFormScreen>
         destinationBankCode: _isInterbank ? _selectedBankCode : null,
         amount: amount,
         description: _descriptionController.text.trim(),
+        idempotencyKey: _idempotencyKey ??= TransferService.generateUuidV4(),
       );
 
       if (!mounted) return;
@@ -237,6 +242,16 @@ class _TransferFormScreenState extends State<TransferFormScreen>
     return Scaffold(
       appBar: AppBar(
         title: const Text('Chuyển tiền'),
+        actions: [
+          IconButton(
+            tooltip: 'Tra cứu giao dịch bằng mã tham chiếu',
+            icon: const Icon(Icons.manage_search),
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const TransferLookupScreen()),
+            ),
+          ),
+        ],
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -376,6 +391,7 @@ class _TransferFormScreenState extends State<TransferFormScreen>
                         onChanged: (val) {
                           setState(() {
                             _selectedBankCode = val;
+                            _idempotencyKey = null;
                           });
                         },
                       ),
@@ -402,6 +418,9 @@ class _TransferFormScreenState extends State<TransferFormScreen>
                     if (val == null || val.trim().isEmpty) {
                       return 'Vui lòng nhập số tài khoản nhận';
                     }
+                    if (val.trim().length < 4 || val.trim().length > 34) {
+                      return 'Số tài khoản phải từ 4 đến 34 chữ số';
+                    }
                     if (sourceAccount != null &&
                         val.trim() == sourceAccount.accountNumber &&
                         !_isInterbank) {
@@ -409,6 +428,7 @@ class _TransferFormScreenState extends State<TransferFormScreen>
                     }
                     return null;
                   },
+                  onChanged: (_) => _idempotencyKey = null,
                 ),
                 const SizedBox(height: 16),
 
@@ -426,8 +446,12 @@ class _TransferFormScreenState extends State<TransferFormScreen>
                     }
                     final numVal = double.tryParse(val) ?? 0;
                     if (numVal <= 0) return 'Số tiền phải lớn hơn 0';
+                    if (numVal > 50000000) {
+                      return 'Số tiền tối đa mỗi giao dịch là 50.000.000 VND';
+                    }
                     return null;
                   },
+                  onChanged: (_) => _idempotencyKey = null,
                 ),
                 const SizedBox(height: 10),
 
@@ -450,6 +474,7 @@ class _TransferFormScreenState extends State<TransferFormScreen>
                       onPressed: () {
                         setState(() {
                           _amountController.text = amt.toInt().toString();
+                          _idempotencyKey = null;
                         });
                       },
                     );
@@ -463,6 +488,7 @@ class _TransferFormScreenState extends State<TransferFormScreen>
                   label: 'Nội dung chuyển tiền',
                   hint: 'Nhập lời nhắn chuyển tiền',
                   prefixIcon: Icons.notes,
+                  onChanged: (_) => _idempotencyKey = null,
                 ),
                 const SizedBox(height: 30),
 

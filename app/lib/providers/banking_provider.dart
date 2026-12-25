@@ -107,9 +107,7 @@ class BankingProvider extends ChangeNotifier {
   }
 
   Future<void> loadBeneficiaries() async {
-    try {
-      _beneficiaries = await BankingService.getBeneficiaries();
-      notifyListeners();
-    } catch (_) {}
+    _beneficiaries = await BankingService.getBeneficiaries();
+    notifyListeners();
   }
 }

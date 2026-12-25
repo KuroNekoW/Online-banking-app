@@ -26,9 +26,12 @@ class VerifyOtpScreen extends StatefulWidget {
 class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
   late String _currentChallengeId;
   String _otpCode = '';
-  int _countdown = 60;
+  int _otpFieldVersion = 0;
+  int _countdown = 30;
   Timer? _timer;
   bool _canResend = false;
+  bool _otpLocked = false;
+  bool _isResending = false;
 
   @override
   void initState() {
@@ -45,7 +48,7 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
 
   void _startTimer() {
     setState(() {
-      _countdown = 60;
+      _countdown = 30;
       _canResend = false;
     });
     _timer?.cancel();
@@ -64,12 +67,16 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
   }
 
   void _handleResend() async {
-    if (!_canResend) return;
+    if (!_canResend || _isResending) return;
+    setState(() => _isResending = true);
 
     try {
       final res = await AuthService.resendOtp(_currentChallengeId);
       setState(() {
         _currentChallengeId = res['challenge_id'] as String;
+        _otpFieldVersion++;
+        _otpCode = '';
+        _otpLocked = false;
       });
       _startTimer();
       if (!mounted) return;
@@ -87,10 +94,13 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
           backgroundColor: AppColors.error,
         ),
       );
+    } finally {
+      if (mounted) setState(() => _isResending = false);
     }
   }
 
   void _handleVerify() async {
+    if (_otpLocked) return;
     if (_otpCode.length < 6) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
@@ -139,9 +149,18 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
       );
     } catch (e) {
       if (!mounted) return;
+      final reachedAttemptLimit = e.toString().contains('OTP attempt limit reached');
+      if (reachedAttemptLimit) {
+        setState(() {
+          _otpLocked = true;
+          _otpCode = '';
+        });
+      }
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(e.toString()),
+          content: Text(reachedAttemptLimit
+              ? 'Bạn đã nhập sai OTP 5 lần. Mã này đã bị hủy; hãy gửi lại mã mới để tiếp tục.'
+              : e.toString()),
           backgroundColor: AppColors.error,
         ),
       );
@@ -207,8 +226,27 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
               ),
               const SizedBox(height: 20),
 
+              if (_otpLocked) ...[
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: AppColors.error.withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: AppColors.error.withValues(alpha: 0.25)),
+                  ),
+                  child: const Text(
+                    'Bạn đã nhập sai mã OTP 5 lần. Mã hiện tại đã bị hủy. '
+                    'Gửi lại mã mới để tiếp tục xác minh.',
+                    style: TextStyle(color: AppColors.error, fontSize: 13),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
+                const SizedBox(height: 16),
+              ],
+
               // 6 OTP Digit Inputs
               OtpInputField(
+                key: ValueKey(_otpFieldVersion),
                 length: 6,
                 onChanged: (code) {
                   _otpCode = code;
@@ -223,7 +261,7 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
               CustomButton(
                 text: 'Xác nhận kích hoạt',
                 isLoading: authProvider.isLoading,
-                onPressed: _handleVerify,
+                onPressed: _otpLocked ? null : _handleVerify,
               ),
               const SizedBox(height: 24),
 
@@ -239,9 +277,9 @@ class _VerifyOtpScreenState extends State<VerifyOtpScreen> {
                   ),
                   if (_canResend)
                     TextButton(
-                      onPressed: _handleResend,
-                      child: const Text(
-                        'Gửi lại ngay',
+                      onPressed: _isResending ? null : _handleResend,
+                      child: Text(
+                        _isResending ? 'Đang gửi...' : 'Gửi lại ngay',
                         style: TextStyle(
                           color: AppColors.primary,
                           fontWeight: FontWeight.bold,

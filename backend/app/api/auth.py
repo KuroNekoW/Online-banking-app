@@ -7,10 +7,10 @@ from fastapi.security import HTTPAuthorizationCredentials
 from sqlalchemy import or_
 from sqlalchemy.orm import Session, joinedload
 
-from app.api.deps import bearer_scheme, get_current_user
+from app.api.deps import bearer_scheme, get_current_user, get_optional_current_user
 from app.core.config import get_settings
 from app.core.security import create_access_token, decode_access_token, hash_password, hash_token, new_refresh_secret, verify_password
-from app.db.models import Account, AccountStatus, AuthSession, OtpChallenge, OtpPurpose, OtpStatus, RegistrationRequest, Role, User, UserStatus
+from app.db.models import Account, AccountStatus, AuditLog, AuthSession, OtpChallenge, OtpPurpose, OtpStatus, RegistrationRequest, Role, Transfer, User, UserStatus
 from app.db.session import get_db
 from app.schemas.auth import ChallengeResponse, ChangePasswordRequest, CurrentUserResponse, LoginRequest, OtpVerifyRequest, PasswordResetConfirmRequest, RefreshRequest, RegisterRequest, TokenResponse
 from app.services.otp import create_otp, resend_otp as resend_otp_challenge, verify_otp
@@ -62,10 +62,21 @@ def verify_registration(payload: OtpVerifyRequest, db: Session = Depends(get_db)
 
 
 @router.post("/otp/{challenge_id}/resend", response_model=ChallengeResponse)
-def resend_otp(challenge_id: uuid.UUID, db: Session = Depends(get_db)) -> ChallengeResponse:
+def resend_otp(
+    challenge_id: uuid.UUID,
+    db: Session = Depends(get_db),
+    current_user: User | None = Depends(get_optional_current_user),
+) -> ChallengeResponse:
     challenge = db.get(OtpChallenge, challenge_id)
     if challenge is None:
         raise HTTPException(status_code=400, detail="OTP challenge cannot be resent")
+    if challenge.transfer_id is not None:
+        transfer = db.get(Transfer, challenge.transfer_id)
+        if transfer is None or current_user is None or transfer.customer_id != current_user.id:
+            raise HTTPException(status_code=404, detail="OTP challenge cannot be resent")
+    if challenge.purpose == OtpPurpose.profile_change:
+        if current_user is None or challenge.user_id != current_user.id:
+            raise HTTPException(status_code=404, detail="OTP challenge cannot be resent")
     replacement = resend_otp_challenge(db, challenge)
     db.commit()
     return challenge_response(replacement, "Verification code resent")
@@ -100,13 +111,34 @@ def login(payload: LoginRequest, request: Request, db: Session = Depends(get_db)
         .first()
     )
     invalid_credentials = HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
-    if user is None or not verify_password(payload.password, user.password_hash):
+    if user is None:
         raise invalid_credentials
     if user.status != UserStatus.active:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Account is not active")
+    if not verify_password(payload.password, user.password_hash):
+        user.failed_login_count += 1
+        if user.failed_login_count >= get_settings().max_failed_login_attempts:
+            user.status = UserStatus.locked
+            now = datetime.now(timezone.utc)
+            db.query(AuthSession).filter(
+                AuthSession.user_id == user.id, AuthSession.revoked_at.is_(None)
+            ).update({
+                AuthSession.revoked_at: now,
+                AuthSession.revoke_reason: "too_many_failed_logins",
+            })
+        db.commit()
+        raise invalid_credentials
 
     user.failed_login_count = 0
     user.last_login_at = datetime.now(timezone.utc)
+    if any(role.code == "ADMIN" for role in user.roles):
+        db.add(AuditLog(
+            actor_user_id=user.id,
+            action="admin.login",
+            target_type="user",
+            target_id=user.id,
+            metadata_={"result": "success"},
+        ))
     tokens = issue_tokens(db, user, request)
     db.commit()
     return tokens

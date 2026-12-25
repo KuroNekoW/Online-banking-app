@@ -25,8 +25,25 @@ class _BeneficiaryListScreenState extends State<BeneficiaryListScreen> {
 
   Future<void> _refresh() async {
     setState(() => _isLoading = true);
-    await context.read<BankingProvider>().loadBeneficiaries();
-    if (mounted) setState(() => _isLoading = false);
+    try {
+      await context.read<BankingProvider>().loadBeneficiaries();
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(e.toString()), backgroundColor: AppColors.error),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _isLoading = false);
+    }
+  }
+
+  Future<void> _editBeneficiary(BeneficiaryModel item) async {
+    final updated = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(builder: (_) => AddBeneficiaryScreen(beneficiary: item)),
+    );
+    if (updated == true && mounted) await _refresh();
   }
 
   void _deleteBeneficiary(BeneficiaryModel item) async {
@@ -216,11 +233,33 @@ class _BeneficiaryListScreenState extends State<BeneficiaryListScreen> {
                                     );
                                   },
                                 ),
-                                IconButton(
-                                  icon: const Icon(Icons.delete_outline,
-                                      color: AppColors.textMuted),
-                                  tooltip: 'Xóa',
-                                  onPressed: () => _deleteBeneficiary(item),
+                                PopupMenuButton<String>(
+                                  tooltip: 'Tùy chọn người thụ hưởng',
+                                  onSelected: (action) {
+                                    if (action == 'edit') {
+                                      _editBeneficiary(item);
+                                    } else if (action == 'delete') {
+                                      _deleteBeneficiary(item);
+                                    }
+                                  },
+                                  itemBuilder: (_) => const [
+                                    PopupMenuItem(
+                                      value: 'edit',
+                                      child: ListTile(
+                                        leading: Icon(Icons.edit_outlined),
+                                        title: Text('Chỉnh sửa'),
+                                        contentPadding: EdgeInsets.zero,
+                                      ),
+                                    ),
+                                    PopupMenuItem(
+                                      value: 'delete',
+                                      child: ListTile(
+                                        leading: Icon(Icons.delete_outline),
+                                        title: Text('Xóa'),
+                                        contentPadding: EdgeInsets.zero,
+                                      ),
+                                    ),
+                                  ],
                                 ),
                               ],
                             ),

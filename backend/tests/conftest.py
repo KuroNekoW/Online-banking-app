@@ -8,6 +8,8 @@ os.environ["DATABASE_URL"] = os.getenv(
     "postgresql+psycopg://banking_test:banking_test_password@localhost:5433/banking_test",
 )
 os.environ["JWT_SECRET_KEY"] = "test-only-secret-key-at-least-32-characters"
+# Test fixtures create their own customers; do not also seed demo customers into the test DB.
+os.environ["SEED_DEMO_DATA"] = "false"
 
 import pytest
 from alembic import command

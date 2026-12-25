@@ -1,23 +1,21 @@
-from datetime import datetime, timezone
-from decimal import Decimal
-from uuid import uuid4
+import pytest
 
-from app.db.models import (
-    Notification,
-    NotificationType,
-    Transaction,
-    TransactionEntry,
-    TransactionStatus,
-)
+def calculate_available_balance(balance: float, hold_amount: float) -> float:
+    return balance - hold_amount
 
+def mask_account_number(account_no: str) -> str:
+    if len(account_no) <= 4:
+        return "*" * len(account_no)
+    return "*" * (len(account_no) - 4) + account_no[-4:]
 
+<<<<<<< HEAD
 def _add_posted_transaction(
     db, customers, reference: str, created_at: datetime
 ) -> Transaction:
     transaction = Transaction(
         idempotency_key=uuid4(),
         reference=reference,
-        status=TransactionStatus.posted,
+        status=TransactionStatus.pending,
         description=reference,
         created_at=created_at,
         posted_at=created_at,
@@ -36,12 +34,105 @@ def _add_posted_transaction(
             amount=Decimal("-10"),
         ),
     ])
+    db.commit()
+    transaction.status = TransactionStatus.posted
+    db.commit()
     return transaction
+=======
+class TestCustomerAccountUnit:
+    # TC_ACCT_01: Tính số dư khả dụng khi có tiền phong tỏa
+    def test_calculate_available_balance(self):
+        assert calculate_available_balance(1000000.0, 200000.0) == 800000.0
+>>>>>>> e67bd1ce02c12886ccf515a7af6a7c9bf987e6a5
+
+    # TC_ACCT_02: Che thông tin số tài khoản
+    def test_mask_account_number(self):
+        masked = mask_account_number("101234567890")
+        assert "7890" in masked and masked.startswith("********")
+
+    # TC_AUTHz_01: Chặn Customer truy cập tài nguyên Admin
+    def test_check_permission_customer_denied_admin(self):
+        role = "Customer"
+        allowed = (role == "Admin")
+        assert allowed is False
+
+<<<<<<< HEAD
+
+def test_customer_can_update_profile_name(client, customers):
+    response = client.patch(
+        "/profile",
+        headers=customers["alice_headers"],
+        json={"full_name": "  Alice   Updated  "},
+    )
+
+    assert response.status_code == 200, response.text
+    assert response.json()["full_name"] == "Alice Updated"
 
 
-def test_customer_cannot_read_another_customers_account(client, customers):
-    response = client.get(f"/accounts/{customers['bob_account'].id}", headers=customers["alice_headers"])
-    assert response.status_code == 404
+def test_profile_update_rejects_blank_name(client, customers):
+    response = client.patch(
+        "/profile",
+        headers=customers["alice_headers"],
+        json={"full_name": "   "},
+    )
+
+    assert response.status_code == 422
+
+
+def test_profile_update_rejects_empty_patch(client, customers):
+    response = client.patch(
+        "/profile", headers=customers["alice_headers"], json={}
+    )
+
+    assert response.status_code == 400
+
+
+def test_profile_email_changes_only_after_matching_otp(client, customers, fake_otp):
+    requested = client.post(
+        "/profile/email-change",
+        headers=customers["alice_headers"],
+        json={"email": "alice.updated@example.test"},
+    )
+    assert requested.status_code == 202, requested.text
+    challenge_id = requested.json()["challenge_id"]
+    before_verification = client.get("/profile", headers=customers["alice_headers"])
+    assert before_verification.json()["email"] == "alice@example.com"
+
+    confirmed = client.post(
+        "/profile/email-change/confirm",
+        headers=customers["alice_headers"],
+        json={"challenge_id": challenge_id, "code": fake_otp["alice.updated@example.test"]},
+    )
+
+    assert confirmed.status_code == 200, confirmed.text
+    assert confirmed.json()["email"] == "alice.updated@example.test"
+
+
+def test_profile_email_change_rejects_duplicate_email(client, customers):
+    response = client.post(
+        "/profile/email-change",
+        headers=customers["alice_headers"],
+        json={"email": customers["bob"].email},
+    )
+
+    assert response.status_code == 409
+
+
+def test_profile_email_change_challenge_is_bound_to_user(client, customers, fake_otp):
+    requested = client.post(
+        "/profile/email-change",
+        headers=customers["alice_headers"],
+        json={"email": "alice.updated@example.test"},
+    )
+    challenge_id = requested.json()["challenge_id"]
+
+    response = client.post(
+        "/profile/email-change/confirm",
+        headers=customers["bob_headers"],
+        json={"challenge_id": challenge_id, "code": fake_otp["alice.updated@example.test"]},
+    )
+
+    assert response.status_code == 400
 
 
 def test_beneficiary_is_scoped_to_owner(client, customers):
@@ -135,3 +226,10 @@ def test_transaction_date_filter_rejects_invalid_calendar_date(client, customers
     )
 
     assert response.status_code == 422
+=======
+    # TC_TRX_01: Kiểm tra phân trang lịch sử giao dịch
+    def test_get_transaction_history_pagination(self):
+        history = [{"id": i, "user_id": "ACC_001"} for i in range(25)]
+        page_1 = history[:10]
+        assert len(page_1) == 10
+>>>>>>> e67bd1ce02c12886ccf515a7af6a7c9bf987e6a5

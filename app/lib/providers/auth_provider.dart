@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../core/storage/storage_service.dart';
 import '../models/user_model.dart';
 import '../services/auth_service.dart';
+import '../services/banking_service.dart';
 
 class AuthProvider extends ChangeNotifier {
   UserModel? _currentUser;
@@ -132,5 +133,31 @@ class AuthProvider extends ChangeNotifier {
       _currentUser = await AuthService.getMe();
       notifyListeners();
     } catch (_) {}
+  }
+
+  Future<UserModel> updateProfile(String fullName) async {
+    final profileResponse = await BankingService.updateProfile(fullName);
+    final updatedUser = _currentUser == null
+        ? profileResponse
+        : _currentUser!.copyWith(fullName: profileResponse.fullName);
+    _currentUser = updatedUser;
+    notifyListeners();
+    return updatedUser;
+  }
+
+  Future<UserModel> confirmEmailChange({
+    required String challengeId,
+    required String code,
+  }) async {
+    final profileResponse = await BankingService.confirmEmailChange(
+      challengeId: challengeId,
+      code: code,
+    );
+    final updatedUser = _currentUser == null
+        ? profileResponse
+        : _currentUser!.copyWith(email: profileResponse.email);
+    _currentUser = updatedUser;
+    notifyListeners();
+    return updatedUser;
   }
 }
