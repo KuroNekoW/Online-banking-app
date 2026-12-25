@@ -1,4 +1,3 @@
-
 # Automation Testing - Online Banking App
 
 ## 1. Giới thiệu
@@ -31,7 +30,7 @@ database chính của ứng dụng.
 Khởi động Docker Desktop và mở Terminal tại thư mục gốc project.
 
 ```bash
-cd "automation testing full"
+cd "automation testing"
 ```
 
 Chạy toàn bộ test case:
