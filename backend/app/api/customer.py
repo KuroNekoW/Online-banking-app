@@ -190,6 +190,7 @@ def list_notifications(unread_only: bool = False, limit: int = Query(default=50,
         "items": [
             {
                 "id": item.id,
+                "user_id": item.user_id,
                 "type": item.type.value,
                 "title": item.title,
                 "body": item.body,
