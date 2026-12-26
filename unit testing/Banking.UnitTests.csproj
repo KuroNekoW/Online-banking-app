@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup>
+  <TargetFramework>net8.0</TargetFramework>
+  <OutputType>Exe</OutputType>
+  <StartupObject>Program</StartupObject>
+  <ImplicitUsings>enable</ImplicitUsings>
+  <DefaultItemExcludes>$(DefaultItemExcludes);.venv/**;reports/**;snapshot/**</DefaultItemExcludes>
+ </PropertyGroup>
+ <ItemGroup>
+  <PackageReference Include="NUnit" Version="4.3.2"/>
+  <PackageReference Include="NUnitLite" Version="4.3.2"/>
+  <PackageReference Include="NUnit3TestAdapter" Version="5.0.0" PrivateAssets="all"/>
+  <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0"/>
+ </ItemGroup>
+</Project>

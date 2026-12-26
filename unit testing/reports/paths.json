@@ -1,0 +1,437 @@
+{
+  "normalize_full_name": {
+    "points": {
+      "C1.1": [
+        14,
+        "value is None"
+      ],
+      "D1": [
+        14,
+        "value is None"
+      ],
+      "C2.1": [
+        17,
+        "len(value) < 2"
+      ],
+      "D2": [
+        17,
+        "len(value) < 2"
+      ]
+    },
+    "logs": {
+      "UT-BANK-009": {
+        "C1.1": 1,
+        "D1": 1
+      },
+      "UT-BANK-010": {
+        "C1.1": 0,
+        "D1": 0,
+        "C2.1": 1,
+        "D2": 1
+      },
+      "UT-BANK-011": {
+        "C1.1": 0,
+        "D1": 0,
+        "C2.1": 1,
+        "D2": 1
+      },
+      "UT-BANK-012": {
+        "C1.1": 0,
+        "D1": 0,
+        "C2.1": 0,
+        "D2": 0
+      },
+      "UT-BANK-013": {
+        "C1.1": 0,
+        "D1": 0,
+        "C2.1": 0,
+        "D2": 0
+      }
+    },
+    "basis": [
+      "UT-BANK-009",
+      "UT-BANK-010",
+      "UT-BANK-012"
+    ],
+    "isolated_basis": [
+      "UT-BANK-009",
+      "UT-BANK-010",
+      "UT-BANK-012"
+    ],
+    "V": 3
+  },
+  "validate_source": {
+    "points": {
+      "C1.1": [
+        42,
+        "for_update"
+      ],
+      "D1": [
+        42,
+        "for_update"
+      ],
+      "C2.1": [
+        45,
+        "source is None"
+      ],
+      "C2.2": [
+        45,
+        "source.owner_id != user.id"
+      ],
+      "D2": [
+        45,
+        "source is None or source.owner_id != user.id"
+      ],
+      "C3.1": [
+        47,
+        "source.status != AccountStatus.active"
+      ],
+      "D3": [
+        47,
+        "source.status != AccountStatus.active"
+      ],
+      "C4.1": [
+        49,
+        "account_balance(db, source.id) < amount"
+      ],
+      "D4": [
+        49,
+        "account_balance(db, source.id) < amount"
+      ]
+    },
+    "logs": {
+      "UT-TRF-005": {
+        "C1.1": 0,
+        "D1": 0,
+        "C2.1": 0,
+        "C2.2": 0,
+        "D2": 0,
+        "C3.1": 0,
+        "D3": 0,
+        "C4.1": 0,
+        "D4": 0
+      },
+      "UT-TRF-006": {
+        "C1.1": 1,
+        "D1": 1,
+        "C2.1": 0,
+        "C2.2": 0,
+        "D2": 0,
+        "C3.1": 0,
+        "D3": 0,
+        "C4.1": 0,
+        "D4": 0
+      },
+      "UT-TRF-007": {
+        "C1.1": 0,
+        "D1": 0,
+        "C2.1": 0,
+        "C2.2": 1,
+        "D2": 1
+      },
+      "UT-TRF-008": {
+        "C1.1": 0,
+        "D1": 0,
+        "C2.1": 1,
+        "D2": 1
+      },
+      "UT-TRF-009": {
+        "C1.1": 0,
+        "D1": 0,
+        "C2.1": 0,
+        "C2.2": 0,
+        "D2": 0,
+        "C3.1": 1,
+        "D3": 1
+      },
+      "UT-TRF-010": {
+        "C1.1": 0,
+        "D1": 0,
+        "C2.1": 0,
+        "C2.2": 0,
+        "D2": 0,
+        "C3.1": 0,
+        "D3": 0,
+        "C4.1": 1,
+        "D4": 1
+      },
+      "UT-TRF-011": {
+        "C1.1": 0,
+        "D1": 0,
+        "C2.1": 0,
+        "C2.2": 0,
+        "D2": 0,
+        "C3.1": 0,
+        "D3": 0,
+        "C4.1": 0,
+        "D4": 0
+      }
+    },
+    "basis": [
+      "UT-TRF-005",
+      "UT-TRF-006",
+      "UT-TRF-007",
+      "UT-TRF-009",
+      "UT-TRF-010"
+    ],
+    "isolated_basis": [
+      "UT-TRF-005",
+      "UT-TRF-006",
+      "UT-TRF-007",
+      "UT-TRF-009",
+      "UT-TRF-010"
+    ],
+    "V": 5
+  },
+  "verify_otp": {
+    "points": {
+      "C1.1": [
+        45,
+        "challenge is None"
+      ],
+      "C1.2": [
+        45,
+        "challenge.purpose != purpose"
+      ],
+      "D1": [
+        45,
+        "challenge is None or challenge.purpose != purpose"
+      ],
+      "C2.1": [
+        47,
+        "challenge.status == OtpStatus.rejected"
+      ],
+      "C2.2": [
+        47,
+        "challenge.attempt_count >= challenge.max_attempts"
+      ],
+      "D2": [
+        47,
+        "challenge.status == OtpStatus.rejected and challenge.attempt_count >= challenge.max_attempts"
+      ],
+      "C3.1": [
+        52,
+        "challenge.status not in (OtpStatus.sent, OtpStatus.verified)"
+      ],
+      "D3": [
+        52,
+        "challenge.status not in (OtpStatus.sent, OtpStatus.verified)"
+      ],
+      "C4.1": [
+        55,
+        "challenge.expires_at <= now"
+      ],
+      "D4": [
+        55,
+        "challenge.expires_at <= now"
+      ],
+      "C5.1": [
+        59,
+        "challenge.status == OtpStatus.verified"
+      ],
+      "D5": [
+        59,
+        "challenge.status == OtpStatus.verified"
+      ],
+      "C6.1": [
+        61,
+        "not verify_password(code, challenge.code_hash)"
+      ],
+      "D6": [
+        61,
+        "not verify_password(code, challenge.code_hash)"
+      ],
+      "C7.1": [
+        63,
+        "challenge.attempt_count >= challenge.max_attempts"
+      ],
+      "D7": [
+        63,
+        "challenge.attempt_count >= challenge.max_attempts"
+      ],
+      "C8.1": [
+        66,
+        "challenge.status == OtpStatus.rejected"
+      ],
+      "D8": [
+        66,
+        "challenge.status == OtpStatus.rejected"
+      ]
+    },
+    "logs": {
+      "UT-OTP-006": {
+        "C1.1": 1,
+        "D1": 1
+      },
+      "UT-OTP-007": {
+        "C1.1": 0,
+        "C1.2": 1,
+        "D1": 1
+      },
+      "UT-OTP-008": {
+        "C1.1": 0,
+        "C1.2": 0,
+        "D1": 0,
+        "C2.1": 1,
+        "C2.2": 1,
+        "D2": 1
+      },
+      "UT-OTP-009": {
+        "C1.1": 0,
+        "C1.2": 0,
+        "D1": 0,
+        "C2.1": 1,
+        "C2.2": 0,
+        "D2": 0,
+        "C3.1": 1,
+        "D3": 1
+      },
+      "UT-OTP-010": {
+        "C1.1": 0,
+        "C1.2": 0,
+        "D1": 0,
+        "C2.1": 0,
+        "D2": 0,
+        "C3.1": 1,
+        "D3": 1
+      },
+      "UT-OTP-011": {
+        "C1.1": 0,
+        "C1.2": 0,
+        "D1": 0,
+        "C2.1": 0,
+        "D2": 0,
+        "C3.1": 0,
+        "D3": 0,
+        "C4.1": 1,
+        "D4": 1
+      },
+      "UT-OTP-012": {
+        "C1.1": 0,
+        "C1.2": 0,
+        "D1": 0,
+        "C2.1": 0,
+        "D2": 0,
+        "C3.1": 0,
+        "D3": 0,
+        "C4.1": 0,
+        "D4": 0,
+        "C5.1": 1,
+        "D5": 1
+      },
+      "UT-OTP-013": {
+        "C1.1": 0,
+        "C1.2": 0,
+        "D1": 0,
+        "C2.1": 0,
+        "D2": 0,
+        "C3.1": 0,
+        "D3": 0,
+        "C4.1": 0,
+        "D4": 0,
+        "C5.1": 0,
+        "D5": 0,
+        "C6.1": 1,
+        "D6": 1,
+        "C7.1": 0,
+        "D7": 0,
+        "C8.1": 0,
+        "D8": 0
+      },
+      "UT-OTP-014": {
+        "C1.1": 0,
+        "C1.2": 0,
+        "D1": 0,
+        "C2.1": 0,
+        "D2": 0,
+        "C3.1": 0,
+        "D3": 0,
+        "C4.1": 0,
+        "D4": 0,
+        "C5.1": 0,
+        "D5": 0,
+        "C6.1": 1,
+        "D6": 1,
+        "C7.1": 0,
+        "D7": 0,
+        "C8.1": 0,
+        "D8": 0
+      },
+      "UT-OTP-015": {
+        "C1.1": 0,
+        "C1.2": 0,
+        "D1": 0,
+        "C2.1": 0,
+        "D2": 0,
+        "C3.1": 0,
+        "D3": 0,
+        "C4.1": 0,
+        "D4": 0,
+        "C5.1": 0,
+        "D5": 0,
+        "C6.1": 1,
+        "D6": 1,
+        "C7.1": 1,
+        "D7": 1,
+        "C8.1": 1,
+        "D8": 1
+      },
+      "UT-OTP-016": {
+        "C1.1": 0,
+        "C1.2": 0,
+        "D1": 0,
+        "C2.1": 0,
+        "D2": 0,
+        "C3.1": 0,
+        "D3": 0,
+        "C4.1": 0,
+        "D4": 0,
+        "C5.1": 0,
+        "D5": 0,
+        "C6.1": 0,
+        "D6": 0
+      },
+      "UT-OTP-033": {
+        "C1.1": 0,
+        "C1.2": 0,
+        "D1": 0,
+        "C2.1": 0,
+        "D2": 0,
+        "C3.1": 0,
+        "D3": 0,
+        "C4.1": 0,
+        "D4": 0,
+        "C5.1": 0,
+        "D5": 0,
+        "C6.1": 1,
+        "D6": 1,
+        "C7.1": 1,
+        "D7": 1,
+        "C8.1": 0,
+        "D8": 0
+      }
+    },
+    "basis": [
+      "UT-OTP-006",
+      "UT-OTP-008",
+      "UT-OTP-009",
+      "UT-OTP-011",
+      "UT-OTP-012",
+      "UT-OTP-013",
+      "UT-OTP-015",
+      "UT-OTP-016",
+      "UT-OTP-033"
+    ],
+    "isolated_basis": [
+      "UT-OTP-006",
+      "UT-OTP-008",
+      "UT-OTP-009",
+      "UT-OTP-011",
+      "UT-OTP-012",
+      "UT-OTP-013",
+      "UT-OTP-015",
+      "UT-OTP-016"
+    ],
+    "V": 9
+  }
+}

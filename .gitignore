@@ -64,6 +64,18 @@ backend/instance/
 *.sqlite3
 *.db
 
+# Unit Testing
+unit testing/.venv/
+unit testing/bin/
+unit testing/obj/
+unit testing/__pycache__/
+unit testing/**/__pycache__/
+unit testing/.coverage
+unit testing/reports/.coverage
+unit testing/reports-*/
+unit testing/.vs/
+unit testing/TestResults/
+
 # Test / Code analysis
 .pytest_cache/
 .mypy_cache/

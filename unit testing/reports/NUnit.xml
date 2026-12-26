@@ -1,0 +1,1181 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" name="Banking.UnitTests.dll" fullname="D:\SE113\Project\Online-banking-app\unit testing\bin\Release\net8.0\Banking.UnitTests.dll" testcasecount="193" result="Passed" start-time="2026-12-26T03:08:25.7336899Z" end-time="2026-12-26T03:08:35.8519142Z" duration="10.118174" total="193" passed="193" failed="0" inconclusive="0" skipped="0" warnings="0" asserts="580" random-seed="729805511">
+  <command-line><![CDATA["D:\SE113\Project\Online-banking-app\unit testing\bin\Release\net8.0\Banking.UnitTests.dll" --workers=0 --result=reports/NUnit.xml]]></command-line>
+  <filter />
+  <test-suite type="Assembly" id="1195" name="Banking.UnitTests.dll" fullname="D:\SE113\Project\Online-banking-app\unit testing\bin\Release\net8.0\Banking.UnitTests.dll" runstate="Runnable" testcasecount="193" result="Passed" start-time="2026-12-26T03:08:25.7336899Z" end-time="2026-12-26T03:08:35.8519142Z" duration="10.118174" total="193" passed="193" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="580">
+    <environment framework-version="4.3.2.0" clr-version="8.0.34" os-version="Microsoft Windows 10.0.26300" platform="Win32NT" cwd="D:\SE113\Project\Online-banking-app\unit testing" machine-name="MSI" user="WINDOWS" user-domain="MSI" culture="en-US" uiculture="en-US" os-architecture="x64" />
+    <settings>
+      <setting name="NumberOfTestWorkers" value="0" />
+      <setting name="WorkDirectory" value="D:\SE113\Project\Online-banking-app\unit testing" />
+    </settings>
+    <properties>
+      <property name="_PID" value="4872" />
+      <property name="_APPDOMAIN" value="Banking.UnitTests" />
+    </properties>
+    <test-suite type="TestFixture" id="1000" name="BankingTests" fullname="BankingTests" classname="BankingTests" runstate="Runnable" testcasecount="193" result="Passed" start-time="2026-12-26T03:08:25.7409307Z" end-time="2026-12-26T03:08:35.8518069Z" duration="10.110876" total="193" passed="193" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="580">
+      <properties>
+        <property name="ParallelScope" value="None" />
+      </properties>
+      <test-suite type="ParameterizedMethod" id="1194" name="Check" fullname="BankingTests.Check" classname="BankingTests" runstate="Runnable" testcasecount="193" result="Passed" start-time="2026-12-26T03:08:25.7742715Z" end-time="2026-12-26T03:08:34.3858903Z" duration="8.611619" total="193" passed="193" failed="0" warnings="0" inconclusive="0" skipped="0" asserts="579">
+        <test-case id="1001" name="UT-SEC-001_password" fullname="BankingTests.UT-SEC-001_password" methodname="Check" classname="BankingTests" runstate="Runnable" seed="605460549" result="Passed" start-time="2026-12-26T03:08:25.7751053Z" end-time="2026-12-26T03:08:33.5820320Z" duration="7.807027" asserts="3">
+          <properties>
+            <property name="Category" value="SEC" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1002" name="UT-SEC-002_password" fullname="BankingTests.UT-SEC-002_password" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1508563019" result="Passed" start-time="2026-12-26T03:08:33.5846641Z" end-time="2026-12-26T03:08:33.8051697Z" duration="0.220507" asserts="3">
+          <properties>
+            <property name="Category" value="SEC" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1003" name="UT-SEC-003_password" fullname="BankingTests.UT-SEC-003_password" methodname="Check" classname="BankingTests" runstate="Runnable" seed="960608109" result="Passed" start-time="2026-12-26T03:08:33.8052903Z" end-time="2026-12-26T03:08:33.8103311Z" duration="0.005042" asserts="3">
+          <properties>
+            <property name="Category" value="SEC" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1004" name="UT-SEC-004_refresh" fullname="BankingTests.UT-SEC-004_refresh" methodname="Check" classname="BankingTests" runstate="Runnable" seed="994010542" result="Passed" start-time="2026-12-26T03:08:33.8103862Z" end-time="2026-12-26T03:08:33.8190246Z" duration="0.008640" asserts="3">
+          <properties>
+            <property name="Category" value="SEC" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1005" name="UT-SEC-005_refresh" fullname="BankingTests.UT-SEC-005_refresh" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1348863476" result="Passed" start-time="2026-12-26T03:08:33.8190951Z" end-time="2026-12-26T03:08:33.8228156Z" duration="0.003722" asserts="3">
+          <properties>
+            <property name="Category" value="SEC" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1006" name="UT-SEC-006_token" fullname="BankingTests.UT-SEC-006_token" methodname="Check" classname="BankingTests" runstate="Runnable" seed="35490217" result="Passed" start-time="2026-12-26T03:08:33.8228809Z" end-time="2026-12-26T03:08:33.8318454Z" duration="0.008966" asserts="3">
+          <properties>
+            <property name="Category" value="SEC" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1007" name="UT-SEC-007_token" fullname="BankingTests.UT-SEC-007_token" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1831433741" result="Passed" start-time="2026-12-26T03:08:33.8319103Z" end-time="2026-12-26T03:08:33.8355292Z" duration="0.003620" asserts="3">
+          <properties>
+            <property name="Category" value="SEC" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1008" name="UT-SEC-008_token" fullname="BankingTests.UT-SEC-008_token" methodname="Check" classname="BankingTests" runstate="Runnable" seed="796889074" result="Passed" start-time="2026-12-26T03:08:33.8356034Z" end-time="2026-12-26T03:08:33.8394882Z" duration="0.003886" asserts="3">
+          <properties>
+            <property name="Category" value="SEC" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1009" name="UT-SEC-009_token" fullname="BankingTests.UT-SEC-009_token" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1211534220" result="Passed" start-time="2026-12-26T03:08:33.8395339Z" end-time="2026-12-26T03:08:33.8424382Z" duration="0.002906" asserts="3">
+          <properties>
+            <property name="Category" value="SEC" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1010" name="UT-OTP-001_mask" fullname="BankingTests.UT-OTP-001_mask" methodname="Check" classname="BankingTests" runstate="Runnable" seed="730590792" result="Passed" start-time="2026-12-26T03:08:33.8424821Z" end-time="2026-12-26T03:08:33.8449358Z" duration="0.002455" asserts="3">
+          <properties>
+            <property name="Category" value="OTP" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1011" name="UT-OTP-002_mask" fullname="BankingTests.UT-OTP-002_mask" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1015476474" result="Passed" start-time="2026-12-26T03:08:33.8449813Z" end-time="2026-12-26T03:08:33.8481530Z" duration="0.003172" asserts="3">
+          <properties>
+            <property name="Category" value="OTP" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1012" name="UT-OTP-003_mask" fullname="BankingTests.UT-OTP-003_mask" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1883178562" result="Passed" start-time="2026-12-26T03:08:33.8481971Z" end-time="2026-12-26T03:08:33.8513234Z" duration="0.003127" asserts="3">
+          <properties>
+            <property name="Category" value="OTP" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1013" name="UT-OTP-004_mask" fullname="BankingTests.UT-OTP-004_mask" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1125412828" result="Passed" start-time="2026-12-26T03:08:33.8513659Z" end-time="2026-12-26T03:08:33.8553766Z" duration="0.004012" asserts="3">
+          <properties>
+            <property name="Category" value="OTP" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1014" name="UT-OTP-005_create" fullname="BankingTests.UT-OTP-005_create" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1527267416" result="Passed" start-time="2026-12-26T03:08:33.8554191Z" end-time="2026-12-26T03:08:33.9107824Z" duration="0.055365" asserts="3">
+          <properties>
+            <property name="Category" value="OTP" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1015" name="UT-OTP-006_verify" fullname="BankingTests.UT-OTP-006_verify" methodname="Check" classname="BankingTests" runstate="Runnable" seed="2035767782" result="Passed" start-time="2026-12-26T03:08:33.9108403Z" end-time="2026-12-26T03:08:33.9173424Z" duration="0.006504" asserts="3">
+          <properties>
+            <property name="Category" value="OTP" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1016" name="UT-OTP-007_verify" fullname="BankingTests.UT-OTP-007_verify" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1824573027" result="Passed" start-time="2026-12-26T03:08:33.9174175Z" end-time="2026-12-26T03:08:33.9219482Z" duration="0.004531" asserts="3">
+          <properties>
+            <property name="Category" value="OTP" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1017" name="UT-OTP-008_verify" fullname="BankingTests.UT-OTP-008_verify" methodname="Check" classname="BankingTests" runstate="Runnable" seed="2114430205" result="Passed" start-time="2026-12-26T03:08:33.9220140Z" end-time="2026-12-26T03:08:33.9259202Z" duration="0.003907" asserts="3">
+          <properties>
+            <property name="Category" value="OTP" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1018" name="UT-OTP-009_verify" fullname="BankingTests.UT-OTP-009_verify" methodname="Check" classname="BankingTests" runstate="Runnable" seed="78443659" result="Passed" start-time="2026-12-26T03:08:33.9259686Z" end-time="2026-12-26T03:08:33.9298936Z" duration="0.003926" asserts="3">
+          <properties>
+            <property name="Category" value="OTP" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1019" name="UT-OTP-010_verify" fullname="BankingTests.UT-OTP-010_verify" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1977918408" result="Passed" start-time="2026-12-26T03:08:33.9299340Z" end-time="2026-12-26T03:08:33.9340600Z" duration="0.004127" asserts="3">
+          <properties>
+            <property name="Category" value="OTP" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1020" name="UT-OTP-011_verify" fullname="BankingTests.UT-OTP-011_verify" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1533233663" result="Passed" start-time="2026-12-26T03:08:33.9341057Z" end-time="2026-12-26T03:08:33.9385505Z" duration="0.004445" asserts="3">
+          <properties>
+            <property name="Category" value="OTP" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1021" name="UT-OTP-012_verify" fullname="BankingTests.UT-OTP-012_verify" methodname="Check" classname="BankingTests" runstate="Runnable" seed="31079199" result="Passed" start-time="2026-12-26T03:08:33.9385922Z" end-time="2026-12-26T03:08:33.9423719Z" duration="0.003781" asserts="3">
+          <properties>
+            <property name="Category" value="OTP" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1022" name="UT-OTP-013_verify" fullname="BankingTests.UT-OTP-013_verify" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1550929141" result="Passed" start-time="2026-12-26T03:08:33.9424101Z" end-time="2026-12-26T03:08:33.9480190Z" duration="0.005610" asserts="3">
+          <properties>
+            <property name="Category" value="OTP" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1023" name="UT-OTP-014_verify" fullname="BankingTests.UT-OTP-014_verify" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1141858849" result="Passed" start-time="2026-12-26T03:08:33.9480974Z" end-time="2026-12-26T03:08:33.9526520Z" duration="0.004556" asserts="3">
+          <properties>
+            <property name="Category" value="OTP" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1024" name="UT-OTP-015_verify" fullname="BankingTests.UT-OTP-015_verify" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1274225514" result="Passed" start-time="2026-12-26T03:08:33.9527220Z" end-time="2026-12-26T03:08:33.9570892Z" duration="0.004368" asserts="3">
+          <properties>
+            <property name="Category" value="OTP" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1025" name="UT-OTP-016_verify" fullname="BankingTests.UT-OTP-016_verify" methodname="Check" classname="BankingTests" runstate="Runnable" seed="794225763" result="Passed" start-time="2026-12-26T03:08:33.9571309Z" end-time="2026-12-26T03:08:33.9615149Z" duration="0.004385" asserts="3">
+          <properties>
+            <property name="Category" value="OTP" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1026" name="UT-OTP-017_resend" fullname="BankingTests.UT-OTP-017_resend" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1453004196" result="Passed" start-time="2026-12-26T03:08:33.9615980Z" end-time="2026-12-26T03:08:33.9650381Z" duration="0.003441" asserts="3">
+          <properties>
+            <property name="Category" value="OTP" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1027" name="UT-OTP-018_resend" fullname="BankingTests.UT-OTP-018_resend" methodname="Check" classname="BankingTests" runstate="Runnable" seed="491132738" result="Passed" start-time="2026-12-26T03:08:33.9650762Z" end-time="2026-12-26T03:08:33.9689325Z" duration="0.003857" asserts="3">
+          <properties>
+            <property name="Category" value="OTP" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1028" name="UT-OTP-019_resend" fullname="BankingTests.UT-OTP-019_resend" methodname="Check" classname="BankingTests" runstate="Runnable" seed="2123494204" result="Passed" start-time="2026-12-26T03:08:33.9689768Z" end-time="2026-12-26T03:08:33.9727323Z" duration="0.003757" asserts="3">
+          <properties>
+            <property name="Category" value="OTP" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1029" name="UT-OTP-020_resend" fullname="BankingTests.UT-OTP-020_resend" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1638041269" result="Passed" start-time="2026-12-26T03:08:33.9727749Z" end-time="2026-12-26T03:08:33.9769513Z" duration="0.004177" asserts="3">
+          <properties>
+            <property name="Category" value="OTP" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1030" name="UT-OTP-021_resend" fullname="BankingTests.UT-OTP-021_resend" methodname="Check" classname="BankingTests" runstate="Runnable" seed="958591249" result="Passed" start-time="2026-12-26T03:08:33.9769933Z" end-time="2026-12-26T03:08:33.9816093Z" duration="0.004617" asserts="3">
+          <properties>
+            <property name="Category" value="OTP" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1031" name="UT-OTP-022_resend" fullname="BankingTests.UT-OTP-022_resend" methodname="Check" classname="BankingTests" runstate="Runnable" seed="892756321" result="Passed" start-time="2026-12-26T03:08:33.9817114Z" end-time="2026-12-26T03:08:33.9865786Z" duration="0.004869" asserts="3">
+          <properties>
+            <property name="Category" value="OTP" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1032" name="UT-OTP-023_resend" fullname="BankingTests.UT-OTP-023_resend" methodname="Check" classname="BankingTests" runstate="Runnable" seed="140775335" result="Passed" start-time="2026-12-26T03:08:33.9866544Z" end-time="2026-12-26T03:08:33.9914944Z" duration="0.004841" asserts="3">
+          <properties>
+            <property name="Category" value="OTP" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1033" name="UT-OTP-024_resend" fullname="BankingTests.UT-OTP-024_resend" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1964587318" result="Passed" start-time="2026-12-26T03:08:33.9915516Z" end-time="2026-12-26T03:08:33.9970208Z" duration="0.005470" asserts="3">
+          <properties>
+            <property name="Category" value="OTP" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1034" name="UT-OTP-025_resend" fullname="BankingTests.UT-OTP-025_resend" methodname="Check" classname="BankingTests" runstate="Runnable" seed="635880526" result="Passed" start-time="2026-12-26T03:08:33.9971060Z" end-time="2026-12-26T03:08:34.0013762Z" duration="0.004272" asserts="3">
+          <properties>
+            <property name="Category" value="OTP" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1035" name="UT-OTP-026_resend" fullname="BankingTests.UT-OTP-026_resend" methodname="Check" classname="BankingTests" runstate="Runnable" seed="945973237" result="Passed" start-time="2026-12-26T03:08:34.0014996Z" end-time="2026-12-26T03:08:34.0066840Z" duration="0.005184" asserts="3">
+          <properties>
+            <property name="Category" value="OTP" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1036" name="UT-OTP-027_resend" fullname="BankingTests.UT-OTP-027_resend" methodname="Check" classname="BankingTests" runstate="Runnable" seed="124921491" result="Passed" start-time="2026-12-26T03:08:34.0067402Z" end-time="2026-12-26T03:08:34.0115579Z" duration="0.004819" asserts="3">
+          <properties>
+            <property name="Category" value="OTP" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1037" name="UT-OTP-028_resend" fullname="BankingTests.UT-OTP-028_resend" methodname="Check" classname="BankingTests" runstate="Runnable" seed="2022052175" result="Passed" start-time="2026-12-26T03:08:34.0116134Z" end-time="2026-12-26T03:08:34.0179281Z" duration="0.006317" asserts="3">
+          <properties>
+            <property name="Category" value="OTP" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1038" name="UT-OTP-029_resend" fullname="BankingTests.UT-OTP-029_resend" methodname="Check" classname="BankingTests" runstate="Runnable" seed="505733481" result="Passed" start-time="2026-12-26T03:08:34.0179987Z" end-time="2026-12-26T03:08:34.0237384Z" duration="0.005741" asserts="3">
+          <properties>
+            <property name="Category" value="OTP" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1039" name="UT-OTP-030_resend" fullname="BankingTests.UT-OTP-030_resend" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1898029094" result="Passed" start-time="2026-12-26T03:08:34.0237999Z" end-time="2026-12-26T03:08:34.0284737Z" duration="0.004675" asserts="3">
+          <properties>
+            <property name="Category" value="OTP" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1040" name="UT-OTP-031_resend" fullname="BankingTests.UT-OTP-031_resend" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1800555436" result="Passed" start-time="2026-12-26T03:08:34.0285184Z" end-time="2026-12-26T03:08:34.0329219Z" duration="0.004405" asserts="3">
+          <properties>
+            <property name="Category" value="OTP" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1041" name="UT-OTP-032_resend" fullname="BankingTests.UT-OTP-032_resend" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1305495816" result="Passed" start-time="2026-12-26T03:08:34.0329651Z" end-time="2026-12-26T03:08:34.0379742Z" duration="0.005010" asserts="3">
+          <properties>
+            <property name="Category" value="OTP" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1042" name="UT-AUTH-001_LoginRequest" fullname="BankingTests.UT-AUTH-001_LoginRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="829401114" result="Passed" start-time="2026-12-26T03:08:34.0380257Z" end-time="2026-12-26T03:08:34.0420270Z" duration="0.004002" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1043" name="UT-AUTH-002_LoginRequest" fullname="BankingTests.UT-AUTH-002_LoginRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1317785916" result="Passed" start-time="2026-12-26T03:08:34.0420692Z" end-time="2026-12-26T03:08:34.0429715Z" duration="0.000903" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1044" name="UT-AUTH-003_LoginRequest" fullname="BankingTests.UT-AUTH-003_LoginRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1834284439" result="Passed" start-time="2026-12-26T03:08:34.0430089Z" end-time="2026-12-26T03:08:34.0437867Z" duration="0.000779" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1045" name="UT-AUTH-004_LoginRequest" fullname="BankingTests.UT-AUTH-004_LoginRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="340757638" result="Passed" start-time="2026-12-26T03:08:34.0438277Z" end-time="2026-12-26T03:08:34.0449848Z" duration="0.001157" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1046" name="UT-AUTH-005_LoginRequest" fullname="BankingTests.UT-AUTH-005_LoginRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="767759297" result="Passed" start-time="2026-12-26T03:08:34.0450077Z" end-time="2026-12-26T03:08:34.0456664Z" duration="0.000659" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1047" name="UT-AUTH-006_LoginRequest" fullname="BankingTests.UT-AUTH-006_LoginRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="7303566" result="Passed" start-time="2026-12-26T03:08:34.0456885Z" end-time="2026-12-26T03:08:34.0463669Z" duration="0.000679" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1048" name="UT-AUTH-007_LoginRequest" fullname="BankingTests.UT-AUTH-007_LoginRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="468308867" result="Passed" start-time="2026-12-26T03:08:34.0464096Z" end-time="2026-12-26T03:08:34.0470891Z" duration="0.000680" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1049" name="UT-AUTH-008_LoginRequest" fullname="BankingTests.UT-AUTH-008_LoginRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="964150200" result="Passed" start-time="2026-12-26T03:08:34.0471182Z" end-time="2026-12-26T03:08:34.0481891Z" duration="0.001072" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1050" name="UT-AUTH-009_LoginRequest" fullname="BankingTests.UT-AUTH-009_LoginRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="846109116" result="Passed" start-time="2026-12-26T03:08:34.0482270Z" end-time="2026-12-26T03:08:34.0489833Z" duration="0.000757" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1051" name="UT-AUTH-010_LoginRequest" fullname="BankingTests.UT-AUTH-010_LoginRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="2136661644" result="Passed" start-time="2026-12-26T03:08:34.0490097Z" end-time="2026-12-26T03:08:34.0497975Z" duration="0.000788" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1052" name="UT-AUTH-011_LoginRequest" fullname="BankingTests.UT-AUTH-011_LoginRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1273191620" result="Passed" start-time="2026-12-26T03:08:34.0498300Z" end-time="2026-12-26T03:08:34.0505304Z" duration="0.000701" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1053" name="UT-AUTH-012_LoginRequest" fullname="BankingTests.UT-AUTH-012_LoginRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="181313185" result="Passed" start-time="2026-12-26T03:08:34.0505621Z" end-time="2026-12-26T03:08:34.0514468Z" duration="0.000886" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1054" name="UT-AUTH-013_LoginRequest" fullname="BankingTests.UT-AUTH-013_LoginRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="326166887" result="Passed" start-time="2026-12-26T03:08:34.0514900Z" end-time="2026-12-26T03:08:34.0522330Z" duration="0.000743" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1055" name="UT-AUTH-014_LoginRequest" fullname="BankingTests.UT-AUTH-014_LoginRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1594304531" result="Passed" start-time="2026-12-26T03:08:34.0522613Z" end-time="2026-12-26T03:08:34.0530275Z" duration="0.000767" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1056" name="UT-AUTH-015_LoginRequest" fullname="BankingTests.UT-AUTH-015_LoginRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1202015055" result="Passed" start-time="2026-12-26T03:08:34.0530542Z" end-time="2026-12-26T03:08:34.0538013Z" duration="0.000748" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1057" name="UT-AUTH-016_LoginRequest" fullname="BankingTests.UT-AUTH-016_LoginRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="366704170" result="Passed" start-time="2026-12-26T03:08:34.0538410Z" end-time="2026-12-26T03:08:34.0549385Z" duration="0.001098" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1058" name="UT-AUTH-017_LoginRequest" fullname="BankingTests.UT-AUTH-017_LoginRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1833866242" result="Passed" start-time="2026-12-26T03:08:34.0549752Z" end-time="2026-12-26T03:08:34.0557793Z" duration="0.000805" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1059" name="UT-AUTH-018_RefreshRequest" fullname="BankingTests.UT-AUTH-018_RefreshRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="199784779" result="Passed" start-time="2026-12-26T03:08:34.0558148Z" end-time="2026-12-26T03:08:34.0567590Z" duration="0.000945" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1060" name="UT-AUTH-019_RefreshRequest" fullname="BankingTests.UT-AUTH-019_RefreshRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="2043342927" result="Passed" start-time="2026-12-26T03:08:34.0567910Z" end-time="2026-12-26T03:08:34.0576710Z" duration="0.000881" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1061" name="UT-AUTH-020_RefreshRequest" fullname="BankingTests.UT-AUTH-020_RefreshRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1691841126" result="Passed" start-time="2026-12-26T03:08:34.0577099Z" end-time="2026-12-26T03:08:34.0585860Z" duration="0.000877" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1062" name="UT-AUTH-021_RefreshRequest" fullname="BankingTests.UT-AUTH-021_RefreshRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1855423184" result="Passed" start-time="2026-12-26T03:08:34.0586235Z" end-time="2026-12-26T03:08:34.0593275Z" duration="0.000704" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1063" name="UT-AUTH-022_RefreshRequest" fullname="BankingTests.UT-AUTH-022_RefreshRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1306331452" result="Passed" start-time="2026-12-26T03:08:34.0593504Z" end-time="2026-12-26T03:08:34.0599385Z" duration="0.000588" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1064" name="UT-AUTH-023_RefreshRequest" fullname="BankingTests.UT-AUTH-023_RefreshRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="252942971" result="Passed" start-time="2026-12-26T03:08:34.0599587Z" end-time="2026-12-26T03:08:34.0605735Z" duration="0.000616" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1065" name="UT-AUTH-024_RegisterRequest" fullname="BankingTests.UT-AUTH-024_RegisterRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1985318118" result="Passed" start-time="2026-12-26T03:08:34.0606198Z" end-time="2026-12-26T03:08:34.0689336Z" duration="0.008316" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1066" name="UT-AUTH-025_RegisterRequest" fullname="BankingTests.UT-AUTH-025_RegisterRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="874701139" result="Passed" start-time="2026-12-26T03:08:34.0689967Z" end-time="2026-12-26T03:08:34.0707690Z" duration="0.001773" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1067" name="UT-AUTH-026_RegisterRequest" fullname="BankingTests.UT-AUTH-026_RegisterRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="2066074891" result="Passed" start-time="2026-12-26T03:08:34.0708093Z" end-time="2026-12-26T03:08:34.0722256Z" duration="0.001417" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1068" name="UT-AUTH-027_RegisterRequest" fullname="BankingTests.UT-AUTH-027_RegisterRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="489532302" result="Passed" start-time="2026-12-26T03:08:34.0722637Z" end-time="2026-12-26T03:08:34.0734168Z" duration="0.001154" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1069" name="UT-AUTH-028_RegisterRequest" fullname="BankingTests.UT-AUTH-028_RegisterRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="581294179" result="Passed" start-time="2026-12-26T03:08:34.0734418Z" end-time="2026-12-26T03:08:34.0745625Z" duration="0.001122" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1070" name="UT-AUTH-029_RegisterRequest" fullname="BankingTests.UT-AUTH-029_RegisterRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1910846291" result="Passed" start-time="2026-12-26T03:08:34.0746206Z" end-time="2026-12-26T03:08:34.0757295Z" duration="0.001110" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1071" name="UT-AUTH-030_RegisterRequest" fullname="BankingTests.UT-AUTH-030_RegisterRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1950004499" result="Passed" start-time="2026-12-26T03:08:34.0757678Z" end-time="2026-12-26T03:08:34.0767653Z" duration="0.000998" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1072" name="UT-AUTH-031_RegisterRequest" fullname="BankingTests.UT-AUTH-031_RegisterRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1608696724" result="Passed" start-time="2026-12-26T03:08:34.0768006Z" end-time="2026-12-26T03:08:34.0779187Z" duration="0.001119" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1073" name="UT-AUTH-032_RegisterRequest" fullname="BankingTests.UT-AUTH-032_RegisterRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="327898212" result="Passed" start-time="2026-12-26T03:08:34.0779498Z" end-time="2026-12-26T03:08:34.0791821Z" duration="0.001233" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1074" name="UT-AUTH-033_RegisterRequest" fullname="BankingTests.UT-AUTH-033_RegisterRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="177362972" result="Passed" start-time="2026-12-26T03:08:34.0792184Z" end-time="2026-12-26T03:08:34.0802700Z" duration="0.001052" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1075" name="UT-AUTH-034_RegisterRequest" fullname="BankingTests.UT-AUTH-034_RegisterRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="227737847" result="Passed" start-time="2026-12-26T03:08:34.0802997Z" end-time="2026-12-26T03:08:34.0813248Z" duration="0.001026" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1076" name="UT-AUTH-035_RegisterRequest" fullname="BankingTests.UT-AUTH-035_RegisterRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1349161732" result="Passed" start-time="2026-12-26T03:08:34.0813596Z" end-time="2026-12-26T03:08:34.0824422Z" duration="0.001083" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1077" name="UT-AUTH-036_RegisterRequest" fullname="BankingTests.UT-AUTH-036_RegisterRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="233143225" result="Passed" start-time="2026-12-26T03:08:34.0824698Z" end-time="2026-12-26T03:08:34.0836503Z" duration="0.001181" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1078" name="UT-AUTH-037_RegisterRequest" fullname="BankingTests.UT-AUTH-037_RegisterRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1455058057" result="Passed" start-time="2026-12-26T03:08:34.0836786Z" end-time="2026-12-26T03:08:34.0850927Z" duration="0.001415" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1079" name="UT-AUTH-038_RegisterRequest" fullname="BankingTests.UT-AUTH-038_RegisterRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="933467876" result="Passed" start-time="2026-12-26T03:08:34.0851331Z" end-time="2026-12-26T03:08:34.0863457Z" duration="0.001213" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1080" name="UT-AUTH-039_RegisterRequest" fullname="BankingTests.UT-AUTH-039_RegisterRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="26466466" result="Passed" start-time="2026-12-26T03:08:34.0863928Z" end-time="2026-12-26T03:08:34.0876113Z" duration="0.001219" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1081" name="UT-AUTH-040_RegisterRequest" fullname="BankingTests.UT-AUTH-040_RegisterRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1445700630" result="Passed" start-time="2026-12-26T03:08:34.0876480Z" end-time="2026-12-26T03:08:34.0889849Z" duration="0.001338" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1082" name="UT-AUTH-041_RegisterRequest" fullname="BankingTests.UT-AUTH-041_RegisterRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="22823871" result="Passed" start-time="2026-12-26T03:08:34.0890187Z" end-time="2026-12-26T03:08:34.0901695Z" duration="0.001152" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1083" name="UT-AUTH-042_PasswordResetConfirmRequest" fullname="BankingTests.UT-AUTH-042_PasswordResetConfirmRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1159344004" result="Passed" start-time="2026-12-26T03:08:34.0902062Z" end-time="2026-12-26T03:08:34.0927896Z" duration="0.002584" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1084" name="UT-AUTH-043_PasswordResetConfirmRequest" fullname="BankingTests.UT-AUTH-043_PasswordResetConfirmRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="791932153" result="Passed" start-time="2026-12-26T03:08:34.0928246Z" end-time="2026-12-26T03:08:34.0936673Z" duration="0.000844" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1085" name="UT-AUTH-044_PasswordResetConfirmRequest" fullname="BankingTests.UT-AUTH-044_PasswordResetConfirmRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="969413252" result="Passed" start-time="2026-12-26T03:08:34.0937044Z" end-time="2026-12-26T03:08:34.0945451Z" duration="0.000842" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1086" name="UT-AUTH-045_PasswordResetConfirmRequest" fullname="BankingTests.UT-AUTH-045_PasswordResetConfirmRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1767048348" result="Passed" start-time="2026-12-26T03:08:34.0945778Z" end-time="2026-12-26T03:08:34.0953263Z" duration="0.000749" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1087" name="UT-AUTH-046_PasswordResetConfirmRequest" fullname="BankingTests.UT-AUTH-046_PasswordResetConfirmRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="2106945797" result="Passed" start-time="2026-12-26T03:08:34.0953515Z" end-time="2026-12-26T03:08:34.0960581Z" duration="0.000707" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1088" name="UT-AUTH-047_PasswordResetConfirmRequest" fullname="BankingTests.UT-AUTH-047_PasswordResetConfirmRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1638420431" result="Passed" start-time="2026-12-26T03:08:34.0960908Z" end-time="2026-12-26T03:08:34.0967704Z" duration="0.000680" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1089" name="UT-AUTH-048_ChangePasswordRequest" fullname="BankingTests.UT-AUTH-048_ChangePasswordRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1189059642" result="Passed" start-time="2026-12-26T03:08:34.0968046Z" end-time="2026-12-26T03:08:34.0977072Z" duration="0.000903" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1090" name="UT-AUTH-049_ChangePasswordRequest" fullname="BankingTests.UT-AUTH-049_ChangePasswordRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1891441829" result="Passed" start-time="2026-12-26T03:08:34.0977388Z" end-time="2026-12-26T03:08:34.0984369Z" duration="0.000699" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1091" name="UT-AUTH-050_ChangePasswordRequest" fullname="BankingTests.UT-AUTH-050_ChangePasswordRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1905700968" result="Passed" start-time="2026-12-26T03:08:34.0984648Z" end-time="2026-12-26T03:08:34.0992015Z" duration="0.000737" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1092" name="UT-AUTH-051_ChangePasswordRequest" fullname="BankingTests.UT-AUTH-051_ChangePasswordRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="188185933" result="Passed" start-time="2026-12-26T03:08:34.0992332Z" end-time="2026-12-26T03:08:34.0999226Z" duration="0.000690" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1093" name="UT-AUTH-052_ChangePasswordRequest" fullname="BankingTests.UT-AUTH-052_ChangePasswordRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="305948702" result="Passed" start-time="2026-12-26T03:08:34.0999521Z" end-time="2026-12-26T03:08:34.1007190Z" duration="0.000767" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1094" name="UT-AUTH-053_ChangePasswordRequest" fullname="BankingTests.UT-AUTH-053_ChangePasswordRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="2002169814" result="Passed" start-time="2026-12-26T03:08:34.1007474Z" end-time="2026-12-26T03:08:34.1015492Z" duration="0.000802" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1095" name="UT-AUTH-054_ChangePasswordRequest" fullname="BankingTests.UT-AUTH-054_ChangePasswordRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="108714310" result="Passed" start-time="2026-12-26T03:08:34.1015805Z" end-time="2026-12-26T03:08:34.1022348Z" duration="0.000655" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1096" name="UT-AUTH-055_ChangePasswordRequest" fullname="BankingTests.UT-AUTH-055_ChangePasswordRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1597556279" result="Passed" start-time="2026-12-26T03:08:34.1022675Z" end-time="2026-12-26T03:08:34.1028736Z" duration="0.000607" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1097" name="UT-AUTH-056_ChangePasswordRequest" fullname="BankingTests.UT-AUTH-056_ChangePasswordRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1670553309" result="Passed" start-time="2026-12-26T03:08:34.1029002Z" end-time="2026-12-26T03:08:34.1038422Z" duration="0.000943" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1098" name="UT-AUTH-057_ChangePasswordRequest" fullname="BankingTests.UT-AUTH-057_ChangePasswordRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1064842945" result="Passed" start-time="2026-12-26T03:08:34.1038840Z" end-time="2026-12-26T03:08:34.1046721Z" duration="0.000789" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1099" name="UT-AUTH-058_ChangePasswordRequest" fullname="BankingTests.UT-AUTH-058_ChangePasswordRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1996449968" result="Passed" start-time="2026-12-26T03:08:34.1047088Z" end-time="2026-12-26T03:08:34.1056465Z" duration="0.000939" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1100" name="UT-AUTH-059_ChangePasswordRequest" fullname="BankingTests.UT-AUTH-059_ChangePasswordRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1613540146" result="Passed" start-time="2026-12-26T03:08:34.1056819Z" end-time="2026-12-26T03:08:34.1064638Z" duration="0.000782" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1101" name="UT-AUTH-060_email" fullname="BankingTests.UT-AUTH-060_email" methodname="Check" classname="BankingTests" runstate="Runnable" seed="849168053" result="Passed" start-time="2026-12-26T03:08:34.1064870Z" end-time="2026-12-26T03:08:34.1076474Z" duration="0.001161" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1102" name="UT-AUTH-061_email" fullname="BankingTests.UT-AUTH-061_email" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1665254911" result="Passed" start-time="2026-12-26T03:08:34.1076837Z" end-time="2026-12-26T03:08:34.1106138Z" duration="0.002931" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1103" name="UT-AUTH-062_email" fullname="BankingTests.UT-AUTH-062_email" methodname="Check" classname="BankingTests" runstate="Runnable" seed="2034498335" result="Passed" start-time="2026-12-26T03:08:34.1106495Z" end-time="2026-12-26T03:08:34.1116158Z" duration="0.000967" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1104" name="UT-AUTH-063_OtpVerifyRequest" fullname="BankingTests.UT-AUTH-063_OtpVerifyRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1200787556" result="Passed" start-time="2026-12-26T03:08:34.1116452Z" end-time="2026-12-26T03:08:34.1124332Z" duration="0.000789" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1105" name="UT-AUTH-064_OtpVerifyRequest" fullname="BankingTests.UT-AUTH-064_OtpVerifyRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1043588264" result="Passed" start-time="2026-12-26T03:08:34.1124683Z" end-time="2026-12-26T03:08:34.1145187Z" duration="0.002051" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1106" name="UT-AUTH-065_OtpVerifyRequest" fullname="BankingTests.UT-AUTH-065_OtpVerifyRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="527964920" result="Passed" start-time="2026-12-26T03:08:34.1145550Z" end-time="2026-12-26T03:08:34.1153661Z" duration="0.000812" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1107" name="UT-AUTH-066_OtpVerifyRequest" fullname="BankingTests.UT-AUTH-066_OtpVerifyRequest" methodname="Check" classname="BankingTests" runstate="Runnable" seed="945293408" result="Passed" start-time="2026-12-26T03:08:34.1154026Z" end-time="2026-12-26T03:08:34.1165236Z" duration="0.001122" asserts="3">
+          <properties>
+            <property name="Category" value="AUTH" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1108" name="UT-BANK-001_OtpCode" fullname="BankingTests.UT-BANK-001_OtpCode" methodname="Check" classname="BankingTests" runstate="Runnable" seed="3950213" result="Passed" start-time="2026-12-26T03:08:34.1165619Z" end-time="2026-12-26T03:08:34.1173121Z" duration="0.000751" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1109" name="UT-BANK-002_OtpCode" fullname="BankingTests.UT-BANK-002_OtpCode" methodname="Check" classname="BankingTests" runstate="Runnable" seed="98429040" result="Passed" start-time="2026-12-26T03:08:34.1173499Z" end-time="2026-12-26T03:08:34.1182098Z" duration="0.000861" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1110" name="UT-BANK-003_OtpCode" fullname="BankingTests.UT-BANK-003_OtpCode" methodname="Check" classname="BankingTests" runstate="Runnable" seed="245142799" result="Passed" start-time="2026-12-26T03:08:34.1182413Z" end-time="2026-12-26T03:08:34.1189624Z" duration="0.000722" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1111" name="UT-BANK-004_OtpCode" fullname="BankingTests.UT-BANK-004_OtpCode" methodname="Check" classname="BankingTests" runstate="Runnable" seed="968871830" result="Passed" start-time="2026-12-26T03:08:34.1189949Z" end-time="2026-12-26T03:08:34.1197779Z" duration="0.000784" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1112" name="UT-BANK-005_ProfileEmailChangeConfirm" fullname="BankingTests.UT-BANK-005_ProfileEmailChangeConfirm" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1059129760" result="Passed" start-time="2026-12-26T03:08:34.1198125Z" end-time="2026-12-26T03:08:34.1205505Z" duration="0.000738" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1113" name="UT-BANK-006_ProfileEmailChangeConfirm" fullname="BankingTests.UT-BANK-006_ProfileEmailChangeConfirm" methodname="Check" classname="BankingTests" runstate="Runnable" seed="900398366" result="Passed" start-time="2026-12-26T03:08:34.1205763Z" end-time="2026-12-26T03:08:34.1214650Z" duration="0.000889" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1114" name="UT-BANK-007_ProfileEmailChangeConfirm" fullname="BankingTests.UT-BANK-007_ProfileEmailChangeConfirm" methodname="Check" classname="BankingTests" runstate="Runnable" seed="173318313" result="Passed" start-time="2026-12-26T03:08:34.1214978Z" end-time="2026-12-26T03:08:34.1224235Z" duration="0.000926" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1115" name="UT-BANK-008_ProfileEmailChangeConfirm" fullname="BankingTests.UT-BANK-008_ProfileEmailChangeConfirm" methodname="Check" classname="BankingTests" runstate="Runnable" seed="597642297" result="Passed" start-time="2026-12-26T03:08:34.1224542Z" end-time="2026-12-26T03:08:34.1232195Z" duration="0.000766" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1116" name="UT-BANK-009_name" fullname="BankingTests.UT-BANK-009_name" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1669017255" result="Passed" start-time="2026-12-26T03:08:34.1232547Z" end-time="2026-12-26T03:08:34.1238529Z" duration="0.000599" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1117" name="UT-BANK-010_name" fullname="BankingTests.UT-BANK-010_name" methodname="Check" classname="BankingTests" runstate="Runnable" seed="696079180" result="Passed" start-time="2026-12-26T03:08:34.1238886Z" end-time="2026-12-26T03:08:34.1265471Z" duration="0.002659" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1118" name="UT-BANK-011_name" fullname="BankingTests.UT-BANK-011_name" methodname="Check" classname="BankingTests" runstate="Runnable" seed="514399299" result="Passed" start-time="2026-12-26T03:08:34.1265853Z" end-time="2026-12-26T03:08:34.1297527Z" duration="0.003169" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1119" name="UT-BANK-012_name" fullname="BankingTests.UT-BANK-012_name" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1431013366" result="Passed" start-time="2026-12-26T03:08:34.1297896Z" end-time="2026-12-26T03:08:34.1329774Z" duration="0.003189" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1120" name="UT-BANK-013_name" fullname="BankingTests.UT-BANK-013_name" methodname="Check" classname="BankingTests" runstate="Runnable" seed="218269770" result="Passed" start-time="2026-12-26T03:08:34.1330223Z" end-time="2026-12-26T03:08:34.1373428Z" duration="0.004321" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1121" name="UT-BANK-014_profile_email" fullname="BankingTests.UT-BANK-014_profile_email" methodname="Check" classname="BankingTests" runstate="Runnable" seed="915238989" result="Passed" start-time="2026-12-26T03:08:34.1373843Z" end-time="2026-12-26T03:08:34.1400211Z" duration="0.002637" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1122" name="UT-BANK-015_profile_email" fullname="BankingTests.UT-BANK-015_profile_email" methodname="Check" classname="BankingTests" runstate="Runnable" seed="427654460" result="Passed" start-time="2026-12-26T03:08:34.1400573Z" end-time="2026-12-26T03:08:34.1428641Z" duration="0.002808" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1123" name="UT-BANK-016_BeneficiaryInput" fullname="BankingTests.UT-BANK-016_BeneficiaryInput" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1447956307" result="Passed" start-time="2026-12-26T03:08:34.1429003Z" end-time="2026-12-26T03:08:34.1437356Z" duration="0.000836" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1124" name="UT-BANK-017_BeneficiaryInput" fullname="BankingTests.UT-BANK-017_BeneficiaryInput" methodname="Check" classname="BankingTests" runstate="Runnable" seed="837335997" result="Passed" start-time="2026-12-26T03:08:34.1437589Z" end-time="2026-12-26T03:08:34.1444202Z" duration="0.000662" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1125" name="UT-BANK-018_BeneficiaryInput" fullname="BankingTests.UT-BANK-018_BeneficiaryInput" methodname="Check" classname="BankingTests" runstate="Runnable" seed="5145323" result="Passed" start-time="2026-12-26T03:08:34.1444451Z" end-time="2026-12-26T03:08:34.1451116Z" duration="0.000667" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1126" name="UT-BANK-019_BeneficiaryInput" fullname="BankingTests.UT-BANK-019_BeneficiaryInput" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1761818566" result="Passed" start-time="2026-12-26T03:08:34.1451457Z" end-time="2026-12-26T03:08:34.1458901Z" duration="0.000746" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1127" name="UT-BANK-020_BeneficiaryInput" fullname="BankingTests.UT-BANK-020_BeneficiaryInput" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1302748022" result="Passed" start-time="2026-12-26T03:08:34.1459399Z" end-time="2026-12-26T03:08:34.1468105Z" duration="0.000871" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1128" name="UT-BANK-021_BeneficiaryInput" fullname="BankingTests.UT-BANK-021_BeneficiaryInput" methodname="Check" classname="BankingTests" runstate="Runnable" seed="473212045" result="Passed" start-time="2026-12-26T03:08:34.1468408Z" end-time="2026-12-26T03:08:34.1476863Z" duration="0.000846" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1129" name="UT-BANK-022_BeneficiaryInput" fullname="BankingTests.UT-BANK-022_BeneficiaryInput" methodname="Check" classname="BankingTests" runstate="Runnable" seed="68648662" result="Passed" start-time="2026-12-26T03:08:34.1477162Z" end-time="2026-12-26T03:08:34.1485763Z" duration="0.000861" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1130" name="UT-BANK-023_BeneficiaryInput" fullname="BankingTests.UT-BANK-023_BeneficiaryInput" methodname="Check" classname="BankingTests" runstate="Runnable" seed="777665215" result="Passed" start-time="2026-12-26T03:08:34.1497837Z" end-time="2026-12-26T03:08:34.1507564Z" duration="0.000973" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1131" name="UT-BANK-024_BeneficiaryInput" fullname="BankingTests.UT-BANK-024_BeneficiaryInput" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1826092070" result="Passed" start-time="2026-12-26T03:08:34.1507859Z" end-time="2026-12-26T03:08:34.1516054Z" duration="0.000820" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1132" name="UT-BANK-025_BeneficiaryInput" fullname="BankingTests.UT-BANK-025_BeneficiaryInput" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1315783927" result="Passed" start-time="2026-12-26T03:08:34.1516622Z" end-time="2026-12-26T03:08:34.1523497Z" duration="0.000688" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1133" name="UT-BANK-026_BeneficiaryInput" fullname="BankingTests.UT-BANK-026_BeneficiaryInput" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1606091736" result="Passed" start-time="2026-12-26T03:08:34.1523731Z" end-time="2026-12-26T03:08:34.1530561Z" duration="0.000684" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1134" name="UT-BANK-027_BeneficiaryInput" fullname="BankingTests.UT-BANK-027_BeneficiaryInput" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1467411377" result="Passed" start-time="2026-12-26T03:08:34.1530819Z" end-time="2026-12-26T03:08:34.1538214Z" duration="0.000740" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1135" name="UT-BANK-028_BeneficiaryInput" fullname="BankingTests.UT-BANK-028_BeneficiaryInput" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1324782060" result="Passed" start-time="2026-12-26T03:08:34.1538466Z" end-time="2026-12-26T03:08:34.1546842Z" duration="0.000838" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1136" name="UT-BANK-029_BeneficiaryInput" fullname="BankingTests.UT-BANK-029_BeneficiaryInput" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1927929366" result="Passed" start-time="2026-12-26T03:08:34.1547114Z" end-time="2026-12-26T03:08:34.1554508Z" duration="0.000740" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1137" name="UT-BANK-030_BeneficiaryInput" fullname="BankingTests.UT-BANK-030_BeneficiaryInput" methodname="Check" classname="BankingTests" runstate="Runnable" seed="135809183" result="Passed" start-time="2026-12-26T03:08:34.1554771Z" end-time="2026-12-26T03:08:34.1561673Z" duration="0.000691" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1138" name="UT-BANK-031_BeneficiaryInput" fullname="BankingTests.UT-BANK-031_BeneficiaryInput" methodname="Check" classname="BankingTests" runstate="Runnable" seed="2106040095" result="Passed" start-time="2026-12-26T03:08:34.1561980Z" end-time="2026-12-26T03:08:34.1570267Z" duration="0.000829" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1139" name="UT-BANK-032_BeneficiaryInput" fullname="BankingTests.UT-BANK-032_BeneficiaryInput" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1895827536" result="Passed" start-time="2026-12-26T03:08:34.1570459Z" end-time="2026-12-26T03:08:34.1576737Z" duration="0.000629" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1140" name="UT-BANK-033_BeneficiaryInput" fullname="BankingTests.UT-BANK-033_BeneficiaryInput" methodname="Check" classname="BankingTests" runstate="Runnable" seed="441448332" result="Passed" start-time="2026-12-26T03:08:34.1577026Z" end-time="2026-12-26T03:08:34.1583499Z" duration="0.000648" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1141" name="UT-BANK-034_BeneficiaryInput" fullname="BankingTests.UT-BANK-034_BeneficiaryInput" methodname="Check" classname="BankingTests" runstate="Runnable" seed="821754940" result="Passed" start-time="2026-12-26T03:08:34.1583698Z" end-time="2026-12-26T03:08:34.1589681Z" duration="0.000599" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1142" name="UT-BANK-035_BeneficiaryInput" fullname="BankingTests.UT-BANK-035_BeneficiaryInput" methodname="Check" classname="BankingTests" runstate="Runnable" seed="2102995584" result="Passed" start-time="2026-12-26T03:08:34.1589958Z" end-time="2026-12-26T03:08:34.1595663Z" duration="0.000571" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1143" name="UT-BANK-036_BeneficiaryInput" fullname="BankingTests.UT-BANK-036_BeneficiaryInput" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1539991391" result="Passed" start-time="2026-12-26T03:08:34.1595847Z" end-time="2026-12-26T03:08:34.1604571Z" duration="0.000873" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1144" name="UT-BANK-037_BeneficiaryInput" fullname="BankingTests.UT-BANK-037_BeneficiaryInput" methodname="Check" classname="BankingTests" runstate="Runnable" seed="943916843" result="Passed" start-time="2026-12-26T03:08:34.1604870Z" end-time="2026-12-26T03:08:34.1611470Z" duration="0.000661" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1145" name="UT-BANK-038_BeneficiaryInput" fullname="BankingTests.UT-BANK-038_BeneficiaryInput" methodname="Check" classname="BankingTests" runstate="Runnable" seed="922569999" result="Passed" start-time="2026-12-26T03:08:34.1611743Z" end-time="2026-12-26T03:08:34.1619674Z" duration="0.000794" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1146" name="UT-BANK-039_TransferCreate" fullname="BankingTests.UT-BANK-039_TransferCreate" methodname="Check" classname="BankingTests" runstate="Runnable" seed="846571208" result="Passed" start-time="2026-12-26T03:08:34.1620070Z" end-time="2026-12-26T03:08:34.1663583Z" duration="0.004353" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1147" name="UT-BANK-040_TransferCreate" fullname="BankingTests.UT-BANK-040_TransferCreate" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1435271214" result="Passed" start-time="2026-12-26T03:08:34.1663966Z" end-time="2026-12-26T03:08:34.1675709Z" duration="0.001175" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1148" name="UT-BANK-041_TransferCreate" fullname="BankingTests.UT-BANK-041_TransferCreate" methodname="Check" classname="BankingTests" runstate="Runnable" seed="132630389" result="Passed" start-time="2026-12-26T03:08:34.1676129Z" end-time="2026-12-26T03:08:34.1684306Z" duration="0.000818" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1149" name="UT-BANK-042_TransferCreate" fullname="BankingTests.UT-BANK-042_TransferCreate" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1404527517" result="Passed" start-time="2026-12-26T03:08:34.1684532Z" end-time="2026-12-26T03:08:34.1693283Z" duration="0.000876" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1150" name="UT-BANK-043_TransferCreate" fullname="BankingTests.UT-BANK-043_TransferCreate" methodname="Check" classname="BankingTests" runstate="Runnable" seed="587180702" result="Passed" start-time="2026-12-26T03:08:34.1693589Z" end-time="2026-12-26T03:08:34.1701461Z" duration="0.000788" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1151" name="UT-BANK-044_TransferCreate" fullname="BankingTests.UT-BANK-044_TransferCreate" methodname="Check" classname="BankingTests" runstate="Runnable" seed="901477099" result="Passed" start-time="2026-12-26T03:08:34.1701727Z" end-time="2026-12-26T03:08:34.1709650Z" duration="0.000793" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1152" name="UT-BANK-045_TransferCreate" fullname="BankingTests.UT-BANK-045_TransferCreate" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1156154010" result="Passed" start-time="2026-12-26T03:08:34.1709925Z" end-time="2026-12-26T03:08:34.1718057Z" duration="0.000814" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1153" name="UT-BANK-046_TransferCreate" fullname="BankingTests.UT-BANK-046_TransferCreate" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1781313226" result="Passed" start-time="2026-12-26T03:08:34.1718411Z" end-time="2026-12-26T03:08:34.1725911Z" duration="0.000750" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1154" name="UT-BANK-047_TransferCreate" fullname="BankingTests.UT-BANK-047_TransferCreate" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1778180198" result="Passed" start-time="2026-12-26T03:08:34.1726250Z" end-time="2026-12-26T03:08:34.1734314Z" duration="0.000807" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1155" name="UT-BANK-048_TransferCreate" fullname="BankingTests.UT-BANK-048_TransferCreate" methodname="Check" classname="BankingTests" runstate="Runnable" seed="698301157" result="Passed" start-time="2026-12-26T03:08:34.1734618Z" end-time="2026-12-26T03:08:34.1740591Z" duration="0.000598" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1156" name="UT-BANK-049_TransferCreate" fullname="BankingTests.UT-BANK-049_TransferCreate" methodname="Check" classname="BankingTests" runstate="Runnable" seed="421513593" result="Passed" start-time="2026-12-26T03:08:34.1740802Z" end-time="2026-12-26T03:08:34.1748082Z" duration="0.000729" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1157" name="UT-BANK-050_RoleAssignment" fullname="BankingTests.UT-BANK-050_RoleAssignment" methodname="Check" classname="BankingTests" runstate="Runnable" seed="217298604" result="Passed" start-time="2026-12-26T03:08:34.1748470Z" end-time="2026-12-26T03:08:34.1755564Z" duration="0.000710" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1158" name="UT-BANK-051_RoleAssignment" fullname="BankingTests.UT-BANK-051_RoleAssignment" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1197162338" result="Passed" start-time="2026-12-26T03:08:34.1755860Z" end-time="2026-12-26T03:08:34.1763408Z" duration="0.000755" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1159" name="UT-BANK-052_RoleAssignment" fullname="BankingTests.UT-BANK-052_RoleAssignment" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1195642233" result="Passed" start-time="2026-12-26T03:08:34.1763644Z" end-time="2026-12-26T03:08:34.1769938Z" duration="0.000630" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1160" name="UT-BANK-053_RoleAssignment" fullname="BankingTests.UT-BANK-053_RoleAssignment" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1429253345" result="Passed" start-time="2026-12-26T03:08:34.1770107Z" end-time="2026-12-26T03:08:34.1775357Z" duration="0.000525" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1161" name="UT-BANK-054_RoleAssignment" fullname="BankingTests.UT-BANK-054_RoleAssignment" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1372700545" result="Passed" start-time="2026-12-26T03:08:34.1775515Z" end-time="2026-12-26T03:08:34.1781212Z" duration="0.000571" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1162" name="UT-BANK-055_RoleAssignment" fullname="BankingTests.UT-BANK-055_RoleAssignment" methodname="Check" classname="BankingTests" runstate="Runnable" seed="472081363" result="Passed" start-time="2026-12-26T03:08:34.1781565Z" end-time="2026-12-26T03:08:34.1791208Z" duration="0.000965" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1163" name="UT-BANK-056_amount" fullname="BankingTests.UT-BANK-056_amount" methodname="Check" classname="BankingTests" runstate="Runnable" seed="2082785198" result="Passed" start-time="2026-12-26T03:08:34.1791512Z" end-time="2026-12-26T03:08:34.1810223Z" duration="0.001872" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1164" name="UT-BANK-057_amount" fullname="BankingTests.UT-BANK-057_amount" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1468247472" result="Passed" start-time="2026-12-26T03:08:34.1810565Z" end-time="2026-12-26T03:08:34.1818271Z" duration="0.000771" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1165" name="UT-BANK-058_amount" fullname="BankingTests.UT-BANK-058_amount" methodname="Check" classname="BankingTests" runstate="Runnable" seed="566534376" result="Passed" start-time="2026-12-26T03:08:34.1818541Z" end-time="2026-12-26T03:08:34.1827370Z" duration="0.000883" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1166" name="UT-BANK-059_amount" fullname="BankingTests.UT-BANK-059_amount" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1800571550" result="Passed" start-time="2026-12-26T03:08:34.1827616Z" end-time="2026-12-26T03:08:34.1835134Z" duration="0.000753" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1167" name="UT-BANK-060_amount" fullname="BankingTests.UT-BANK-060_amount" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1600521671" result="Passed" start-time="2026-12-26T03:08:34.1835608Z" end-time="2026-12-26T03:08:34.1842965Z" duration="0.000736" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1168" name="UT-BANK-061_amount" fullname="BankingTests.UT-BANK-061_amount" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1580470636" result="Passed" start-time="2026-12-26T03:08:34.1843235Z" end-time="2026-12-26T03:08:34.1851094Z" duration="0.000786" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1169" name="UT-BANK-062_amount" fullname="BankingTests.UT-BANK-062_amount" methodname="Check" classname="BankingTests" runstate="Runnable" seed="996019900" result="Passed" start-time="2026-12-26T03:08:34.1851317Z" end-time="2026-12-26T03:08:34.1858821Z" duration="0.000751" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1170" name="UT-BANK-063_amount" fullname="BankingTests.UT-BANK-063_amount" methodname="Check" classname="BankingTests" runstate="Runnable" seed="817196578" result="Passed" start-time="2026-12-26T03:08:34.1859112Z" end-time="2026-12-26T03:08:34.1868040Z" duration="0.000894" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1171" name="UT-BANK-064_amount" fullname="BankingTests.UT-BANK-064_amount" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1533208072" result="Passed" start-time="2026-12-26T03:08:34.1868314Z" end-time="2026-12-26T03:08:34.1875503Z" duration="0.000719" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1172" name="UT-BANK-065_amount" fullname="BankingTests.UT-BANK-065_amount" methodname="Check" classname="BankingTests" runstate="Runnable" seed="737522732" result="Passed" start-time="2026-12-26T03:08:34.1875764Z" end-time="2026-12-26T03:08:34.1883551Z" duration="0.000779" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1173" name="UT-BANK-066_uuid" fullname="BankingTests.UT-BANK-066_uuid" methodname="Check" classname="BankingTests" runstate="Runnable" seed="766055410" result="Passed" start-time="2026-12-26T03:08:34.1883954Z" end-time="2026-12-26T03:08:34.1912576Z" duration="0.002863" asserts="3">
+          <properties>
+            <property name="Category" value="BANK" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1174" name="UT-CUST-001_balance" fullname="BankingTests.UT-CUST-001_balance" methodname="Check" classname="BankingTests" runstate="Runnable" seed="989565034" result="Passed" start-time="2026-12-26T03:08:34.1912894Z" end-time="2026-12-26T03:08:34.1949147Z" duration="0.003626" asserts="3">
+          <properties>
+            <property name="Category" value="CUST" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1175" name="UT-CUST-002_balance" fullname="BankingTests.UT-CUST-002_balance" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1543998477" result="Passed" start-time="2026-12-26T03:08:34.1949398Z" end-time="2026-12-26T03:08:34.2000673Z" duration="0.005130" asserts="3">
+          <properties>
+            <property name="Category" value="CUST" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1176" name="UT-CUST-003_balance" fullname="BankingTests.UT-CUST-003_balance" methodname="Check" classname="BankingTests" runstate="Runnable" seed="959727052" result="Passed" start-time="2026-12-26T03:08:34.2001269Z" end-time="2026-12-26T03:08:34.2060573Z" duration="0.005931" asserts="3">
+          <properties>
+            <property name="Category" value="CUST" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1177" name="UT-CUST-004_own" fullname="BankingTests.UT-CUST-004_own" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1035146716" result="Passed" start-time="2026-12-26T03:08:34.2060970Z" end-time="2026-12-26T03:08:34.2099497Z" duration="0.003853" asserts="3">
+          <properties>
+            <property name="Category" value="CUST" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1178" name="UT-CUST-005_own" fullname="BankingTests.UT-CUST-005_own" methodname="Check" classname="BankingTests" runstate="Runnable" seed="504039464" result="Passed" start-time="2026-12-26T03:08:34.2099810Z" end-time="2026-12-26T03:08:34.2127127Z" duration="0.002733" asserts="3">
+          <properties>
+            <property name="Category" value="CUST" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1179" name="UT-CUST-006_own" fullname="BankingTests.UT-CUST-006_own" methodname="Check" classname="BankingTests" runstate="Runnable" seed="2062249645" result="Passed" start-time="2026-12-26T03:08:34.2127427Z" end-time="2026-12-26T03:08:34.2159982Z" duration="0.003256" asserts="3">
+          <properties>
+            <property name="Category" value="CUST" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1180" name="UT-TRF-001_get" fullname="BankingTests.UT-TRF-001_get" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1306057762" result="Passed" start-time="2026-12-26T03:08:34.2160427Z" end-time="2026-12-26T03:08:34.2651699Z" duration="0.049128" asserts="3">
+          <properties>
+            <property name="Category" value="TRF" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1181" name="UT-TRF-002_get" fullname="BankingTests.UT-TRF-002_get" methodname="Check" classname="BankingTests" runstate="Runnable" seed="326547352" result="Passed" start-time="2026-12-26T03:08:34.2652184Z" end-time="2026-12-26T03:08:34.2691011Z" duration="0.003883" asserts="3">
+          <properties>
+            <property name="Category" value="TRF" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1182" name="UT-TRF-003_get" fullname="BankingTests.UT-TRF-003_get" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1170117633" result="Passed" start-time="2026-12-26T03:08:34.2691414Z" end-time="2026-12-26T03:08:34.2730954Z" duration="0.003955" asserts="3">
+          <properties>
+            <property name="Category" value="TRF" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1183" name="UT-TRF-004_get" fullname="BankingTests.UT-TRF-004_get" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1216168175" result="Passed" start-time="2026-12-26T03:08:34.2731419Z" end-time="2026-12-26T03:08:34.2768129Z" duration="0.003672" asserts="3">
+          <properties>
+            <property name="Category" value="TRF" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1184" name="UT-TRF-005_source" fullname="BankingTests.UT-TRF-005_source" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1628951607" result="Passed" start-time="2026-12-26T03:08:34.2768509Z" end-time="2026-12-26T03:08:34.2807825Z" duration="0.003932" asserts="3">
+          <properties>
+            <property name="Category" value="TRF" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1185" name="UT-TRF-006_source" fullname="BankingTests.UT-TRF-006_source" methodname="Check" classname="BankingTests" runstate="Runnable" seed="2023671763" result="Passed" start-time="2026-12-26T03:08:34.2808203Z" end-time="2026-12-26T03:08:34.2847473Z" duration="0.003928" asserts="3">
+          <properties>
+            <property name="Category" value="TRF" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1186" name="UT-TRF-007_source" fullname="BankingTests.UT-TRF-007_source" methodname="Check" classname="BankingTests" runstate="Runnable" seed="669938060" result="Passed" start-time="2026-12-26T03:08:34.2847936Z" end-time="2026-12-26T03:08:34.2893751Z" duration="0.004583" asserts="3">
+          <properties>
+            <property name="Category" value="TRF" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1187" name="UT-TRF-008_source" fullname="BankingTests.UT-TRF-008_source" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1681954348" result="Passed" start-time="2026-12-26T03:08:34.2894174Z" end-time="2026-12-26T03:08:34.2929111Z" duration="0.003494" asserts="3">
+          <properties>
+            <property name="Category" value="TRF" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1188" name="UT-TRF-009_source" fullname="BankingTests.UT-TRF-009_source" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1975395185" result="Passed" start-time="2026-12-26T03:08:34.2929481Z" end-time="2026-12-26T03:08:34.2968682Z" duration="0.003921" asserts="3">
+          <properties>
+            <property name="Category" value="TRF" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1189" name="UT-TRF-010_source" fullname="BankingTests.UT-TRF-010_source" methodname="Check" classname="BankingTests" runstate="Runnable" seed="769110220" result="Passed" start-time="2026-12-26T03:08:34.2969036Z" end-time="2026-12-26T03:08:34.3009754Z" duration="0.004073" asserts="3">
+          <properties>
+            <property name="Category" value="TRF" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1190" name="UT-TRF-011_source" fullname="BankingTests.UT-TRF-011_source" methodname="Check" classname="BankingTests" runstate="Runnable" seed="903268467" result="Passed" start-time="2026-12-26T03:08:34.3010268Z" end-time="2026-12-26T03:08:34.3048191Z" duration="0.003793" asserts="3">
+          <properties>
+            <property name="Category" value="TRF" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1191" name="UT-TRF-012_serialize" fullname="BankingTests.UT-TRF-012_serialize" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1710630762" result="Passed" start-time="2026-12-26T03:08:34.3048543Z" end-time="2026-12-26T03:08:34.3072992Z" duration="0.002446" asserts="3">
+          <properties>
+            <property name="Category" value="TRF" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1192" name="UT-TRF-013_serialize" fullname="BankingTests.UT-TRF-013_serialize" methodname="Check" classname="BankingTests" runstate="Runnable" seed="1086130492" result="Passed" start-time="2026-12-26T03:08:34.3073431Z" end-time="2026-12-26T03:08:34.3101429Z" duration="0.002800" asserts="3">
+          <properties>
+            <property name="Category" value="TRF" />
+            <property name="Category" value="Isolated" />
+          </properties>
+        </test-case>
+        <test-case id="1193" name="UT-OTP-033_verify" fullname="BankingTests.UT-OTP-033_verify" methodname="Check" classname="BankingTests" runstate="Runnable" seed="910397862" result="Passed" start-time="2026-12-26T03:08:34.3101768Z" end-time="2026-12-26T03:08:34.3842055Z" duration="0.074030" asserts="3">
+          <properties>
+            <property name="Category" value="OTP" />
+            <property name="Category" value="SQLite" />
+          </properties>
+        </test-case>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>
