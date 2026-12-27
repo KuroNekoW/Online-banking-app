@@ -1,106 +1,53 @@
-# Trạng thái dự án Online Banking
+# Online Banking Application – Trạng thái dự án
 
-Cập nhật: 08/11/2026
+**SE113.R11 · Nhóm 5 · Cập nhật ngày 27/12/2026**
 
-> Tài liệu này là bản bàn giao nhanh để tiếp tục công việc khi không còn lịch sử hội thoại. Nguồn kiểm tra gồm mã nguồn hiện tại, `README.md`, `app/FE_README.md`, cấu hình Docker Compose và các file seed. Đây là dự án học tập/demo chạy local, không kết nối ngân hàng thật và không xử lý tiền thật.
+[Danh sách công việc](PROJECT_TODO.md) · [Cài đặt và chạy thử](../README.md#setup) · [ERD](database-erd.puml)
 
-## Tổng quan
+## 1. Tiến độ bàn giao
 
-- Frontend: Flutter, cấu trúc theo `core`, `models`, `providers`, `screens`, `services`, `widgets`.
-- Backend: FastAPI, SQLAlchemy, Pydantic, PostgreSQL; schema được quản lý bằng Alembic.
-- Môi trường local: Docker Compose chạy API, PostgreSQL và Mailpit; có PostgreSQL riêng cho test.
-- Tài liệu yêu cầu gốc: [`docs.docx`](docs.docx). ERD: [`database-erd.puml`](database-erd.puml).
-- Swagger/OpenAPI khi API chạy: `http://127.0.0.1:8000/docs`; health check: `http://127.0.0.1:8000/health`.
+Nhóm đã hoàn thành **24/24 đầu việc cuối kỳ** theo bảng phân công, gồm phát triển chức năng, kiểm thử và tổng hợp tài liệu. Ứng dụng có thể dùng để trình diễn trên môi trường mô phỏng. Báo cáo hệ thống ghi nhận **65/68 ca đạt (95,59%)**. Ba ca cần theo dõi được liệt kê tại [mục 3](#theo-doi).
 
-## Đã có
+| Phạm vi                               | Kết quả đã bàn giao                                                                                                       |        Ca đạt |
+| -------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | --------------: |
+| Xác thực và OTP                     | Đăng ký, đăng nhập, khóa sau 5 lần sai, gửi lại OTP, khôi phục và đổi mật khẩu, đăng xuất                  |           15/15 |
+| Hồ sơ và tài khoản                | Cập nhật họ tên, xác nhận email mới bằng OTP, xem tài khoản và số dư theo quyền sở hữu                         |             6/6 |
+| Chuyển tiền và người thụ hưởng | Chuyển nội bộ, xác thực OTP, chống ghi sổ trùng, tra cứu theo mã tham chiếu, thêm/sửa/xóa người thụ hưởng   |           23/24 |
+| Lịch sử và thông báo              | Lọc theo ngày và chiều tiền, phân trang, xem chi tiết, đánh dấu đã đọc và mở giao dịch từ thông báo        |             7/7 |
+| Quản trị qua API                     | Tìm kiếm và xem khách hàng, khóa/mở khóa, kiểm soát vai trò và quyền truy cập                                    |             9/9 |
+| Phi chức năng                        | Bảo vệ dữ liệu trong nhật ký, hiệu năng truy vấn số dư, tính sẵn sàng, sao lưu/khôi phục và làm mới phiên |             5/7 |
+| **Tổng chương 6**             | **TC-001 đến TC-068**                                                                                                  | **65/68** |
 
-### Backend và dữ liệu
+Trong 65 ca đạt, 47 ca có kết quả ở mức API và dữ liệu, 18 ca do nhóm xác nhận bổ sung. Ma trận truy vết liên kết đủ **41 yêu cầu chức năng và 10 yêu cầu phi chức năng** với ca kiểm thử. Mức bao phủ thiết kế 51/51 không đồng nghĩa mọi ca đã đạt.
 
-- Đăng ký có OTP, gửi lại OTP, đăng nhập, refresh/logout, quên mật khẩu và đổi mật khẩu.
-- API hồ sơ, tài khoản/số dư, người thụ hưởng, thông báo, lịch sử giao dịch và chi tiết giao dịch.
-- Chuyển khoản nội bộ với các bước tạo yêu cầu, xác nhận OTP/xác thực và tra cứu.
-- API quản trị: danh sách/chi tiết khách hàng, khóa/mở khóa, vai trò và audit log.
-- Phân quyền CUSTOMER/ADMIN; kiểm tra quyền và quyền sở hữu dữ liệu ở backend.
-- Sổ cái dùng `transaction_entries`; số dư được tính từ bút toán. Seed demo tạo hai khách hàng có tài khoản và số dư ban đầu theo cách idempotent.
-- Seed admin được cấu hình qua `SEED_ADMIN_EMAIL` và `SEED_ADMIN_PASSWORD` trong `.env`/Compose.
-- OTP local được gửi vào Mailpit: giao diện hộp thư `http://127.0.0.1:8025`; không gửi đến email thật trong cấu hình này.
-- Có test backend trong `backend/tests/` cho auth, customer và transfers; Compose cấu hình database test riêng.
+**Giới hạn mô phỏng.** Chuyển liên ngân hàng dừng ở `pending_external`. Ứng dụng không chuyển tiền thật. Nhóm kiểm thử quản trị qua API. Giao diện quản trị riêng và đổi số điện thoại bằng OTP thuộc kế hoạch mở rộng.
 
-### Frontend
+## 2. Kết quả kiểm thử đã ghi nhận
 
-- Có các màn hình đăng nhập, đăng ký/xác minh OTP, quên mật khẩu, trang chủ, chuyển khoản, lịch sử/chi tiết giao dịch, thông báo, người thụ hưởng, hồ sơ và đổi mật khẩu.
-- Có các service gọi API và Provider quản lý trạng thái đăng nhập/ngân hàng.
-- Base URL mặc định: Web/Windows `http://127.0.0.1:8000`; Android emulator `http://10.0.2.2:8000`.
-- Access/refresh token hiện lưu bằng `flutter_secure_storage`; khi khởi tạo, token cũ trong SharedPreferences được chuyển sang kho bảo mật. API client có thử refresh một lần khi nhận 401.
-- Đổi mật khẩu sẽ kết thúc phiên hiện tại và đưa người dùng về đăng nhập.
-- Flutter hiện có smoke test khởi tạo ứng dụng; chưa có bộ test nghiệp vụ frontend/tích hợp đủ rộng.
+| Bộ kiểm thử                                   |          Kết quả | Phạm vi và minh chứng                                                                                                           |
+| ------------------------------------------------ | -----------------: | ---------------------------------------------------------------------------------------------------------------------------------- |
+| [NUnit](<../unit%20testing/README.md>)            |      193/193 đạt | 192 ca cô lập và 1 ca tương tác SQLite. Ca UT-OTP-033 giúp hoàn tất 17/17 đường độc lập trên 3 hàm.               |
+| [Pytest](<../automation%20testing/AT_README.md>)  |      178/178 đạt | 17 nhóm API trên PostgreSQL kiểm thử. BEN-011 và BEN-012 đã đạt sau khi sửa lỗi cập nhật trùng người thụ hưởng. |
+| [Flutter](../app/integration_test/IT_README.md)   |        72/72 đạt | 30 ca DayInMonth, 38 ca CheckDate và 4 ca tích hợp giao diện.                                                                  |
+| [OWASP ZAP](<../security%20testing/ST_README.md>) | 4 nhóm cảnh báo | Quét thụ động ghi nhận 1 Low và 3 Informational. Không ghi nhận High hoặc Medium trong phạm vi quét.                    |
 
-## Các thay đổi gần nhất cần biết
+NUnit đạt 100% trên các tiêu chí trong phạm vi đã chọn. Khi tính toàn bộ sáu tệp, độ bao phủ kết hợp là 58,40%. Pytest đo riêng 1.106 câu lệnh và 230 nhánh. Xem [phạm vi đo](../README.md#results). Các bộ có nghiệp vụ trùng nhau nên không cộng số ca thành tổng yêu cầu.
 
-- Sửa API lịch sử/chi tiết để tải và trả về các bút toán của giao dịch. Giao diện dùng bút toán để xác định tiền vào/ra và số tiền theo tài khoản.
-- Tab lịch sử tải lại danh sách khi được mở; sau khi đóng trang chi tiết cũng tải lại.
-- Bổ sung cấu hình URL mặc định theo nền tảng, xử lý token bảo mật/refresh và luồng đăng xuất sau đổi mật khẩu như mô tả ở trên.
-- Android manifest được cấu hình quyền mạng và HTTP cho demo local. Không dùng cấu hình HTTP này như cấu hình production; triển khai thật cần HTTPS.
-- Các thay đổi gần nhất chưa được xác nhận bằng chạy ứng dụng và luồng chuyển khoản thực tế trong phiên cập nhật này. `dart analyze lib` đã được thử nhưng không trả kết quả hoàn tất; chưa chạy lại test backend/Flutter.
+<a id="theo-doi"></a>
 
-## Còn thiếu / giới hạn đã biết
+## 3. Các ca cần theo dõi
 
-- Backend đã có API quản trị nhưng frontend chưa có màn hình quản trị khách hàng/khóa tài khoản/phân quyền.
-- Chuyển khoản liên ngân hàng chưa triển khai thật; giữ ngoài phạm vi hiện tại theo yêu cầu. Không xem chức năng này là kết nối hoặc thanh toán liên ngân hàng thực tế.
-- Frontend mới có smoke test; cần bổ sung test widget/service và kiểm thử tích hợp các luồng đăng nhập, OTP, chuyển khoản, lịch sử, lỗi mạng.
-- Cần chạy xác minh sau các thay đổi gần nhất: test backend trong Docker, `flutter analyze`, `flutter test`, và thao tác chuyển khoản bằng tài khoản demo rồi mở lịch sử.
-- Trước production cần cấu hình TLS/HTTPS, secret riêng, CORS theo domain, nhà cung cấp OTP thật, rate limit/monitoring/backup và rà soát bảo mật/nghiệp vụ. README có thêm mục production readiness.
+| Mã            | Trạng thái | Kết quả và bước tiếp theo                                                                                                                                                                                            |
+| -------------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| TC-038 / CR-01 | FAILED       | API nhận 1,5 VND và tạo bản nháp với HTTP 201, trái BR-004. Chưa phát sinh OTP hay thay đổi số dư. Trên giao diện, nhóm ghi nhận nhập `1.5` thành `15`. Cần sửa cả hai lớp và kiểm thử lại. |
+| TC-062         | BLOCKED      | Chưa có môi trường giao diện và API dùng chứng chỉ TLS để xác minh đường truyền. Cần kiểm tra HTTPS, chứng chỉ và cách xử lý HTTP.                                                                |
+| TC-067         | NOT RUN      | Chưa ghi nhận phiên đánh giá khả năng sử dụng theo kịch bản trên thiết bị hoặc trình duyệt đích. Bốn ca tích hợp Flutter chưa thay thế được đánh giá này.                                  |
 
-## Seed tài khoản demo
+## 4. Tiếp nhận dự án
 
-Compose bật `SEED_DEMO_DATA=true` mặc định. Seed hiện khai báo:
+1. Từ thư mục gốc, làm theo [README](../README.md#setup) để tạo `.env`, khởi động Docker Compose và chạy Flutter. Khi `SEED_DEMO_DATA=true`, backend tạo dữ liệu mẫu.
+2. Kiểm tra [API health](http://127.0.0.1:8000/health) trả về `{"status":"ok"}`. Dùng [Mailpit](http://127.0.0.1:8025) để nhận OTP và [Swagger UI](http://127.0.0.1:8000/docs) để kiểm tra API quản trị.
+3. Dùng hai tài khoản demo để chuyển một số tiền VND nguyên hợp lệ. Đối chiếu mã tham chiếu, số dư, chiều tiền và thông báo. Nếu mất phản hồi, tra cứu giao dịch trước khi gửi yêu cầu mới.
+4. Sau mỗi thay đổi, chạy [bộ kiểm thử liên quan](../README.md#testing) trên dữ liệu thử riêng. Ghi kết quả, phiên bản và minh chứng vào hồ sơ bàn giao trước khi đổi trạng thái.
 
-| Người dùng | Tài khoản | Số dư mở đầu | Mật khẩu mặc định |
-| --- | --- | ---: | --- |
-| `alice.demo@banking.local` | `100000000001` | 1.000.000 VND | `DemoCustomer123!` |
-| `bob.demo@banking.local` | `100000000002` | 500.000 VND | `DemoCustomer123!` |
-
-Seed admin mặc định trong Compose là `admin@banking.local` / `ChangeThisAdminPassword123!`. Hãy xem đây là thông tin local dành cho demo; thay đổi trong `.env` nếu cần. Không dùng mật khẩu mẫu ngoài môi trường local.
-
-## Khởi động local nhanh
-
-Từ thư mục gốc repo, dùng PowerShell:
-
-```powershell
-Copy-Item .env.example .env # chỉ làm nếu chưa có .env
-docker compose up --build -d
-Invoke-RestMethod http://127.0.0.1:8000/health
-```
-
-Frontend ở terminal khác:
-
-```powershell
-Set-Location app
-flutter pub get
-flutter run -d chrome
-```
-
-Mở Mailpit tại `http://127.0.0.1:8025` để lấy OTP. Xem thêm hướng dẫn chi tiết trong [`README.md`](../README.md) và [`app/FE_README.md`](../app/FE_README.md).
-
-## Chạy backend tests
-
-Từ thư mục gốc repo, database test chạy riêng bằng profile `test`:
-
-```powershell
-docker compose --profile test up -d postgres-test
-docker compose run --rm `
-  -e PYTHONPATH=/code `
-  -e SEED_DEMO_DATA=false `
-  -e TEST_DATABASE_URL=postgresql+psycopg://banking_test:banking_test_password@postgres-test:5432/banking_test `
-  api pytest -q
-```
-
-Không trỏ `TEST_DATABASE_URL` vào database phát triển. Lệnh kiểm tra trên được ghi để tham khảo; trạng thái tài liệu không khẳng định rằng test đã chạy thành công sau các thay đổi gần nhất.
-
-## Nơi bắt đầu khi tiếp tục phát triển
-
-1. Đọc file này và [`README.md`](../README.md), sau đó kiểm tra `git status` để giữ nguyên các thay đổi đang có.
-2. Khởi động stack local, xác nhận `/health`, rồi kiểm tra login/OTP và chuyển khoản giữa Alice/Bob.
-3. Mở lịch sử sau chuyển khoản để xác nhận giao dịch hiển thị, số tiền và chiều giao dịch đúng.
-4. Chạy backend tests và Flutter analyze/test; xử lý lỗi trước khi mở rộng chức năng.
-5. Khi tiếp tục tính năng: cân nhắc màn hình admin và mở rộng test. Không bắt đầu interbank trừ khi phạm vi được đổi.
+**Nguồn đối chiếu** gồm [mã nguồn tại b3bf137](https://github.com/KuroNekoW/Online-banking-app/tree/b3bf137e72ffdcfdd704bde980469094c4636c10), bảng phân công cuối kỳ và `Test_Report.xlsx` ngày 27/12/2026 trong gói báo cáo của nhóm. Xem các sheet System, RTM, Coverage, Hồi quy và Security.
