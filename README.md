@@ -6,13 +6,13 @@
 
 ## 1. Giới thiệu
 
-| Thông tin | Nội dung |
-| --- | --- |
-| Môn học | SE113.R11 - Software Testing |
-| Nhóm thực hiện | Nhóm 5 |
-| Thành viên | 1. Nguyễn Phùng Gia Đạt - 23520259<br />2. Dương Nhật Hào - 23520445<br />3. Nguyễn Quang Minh - 23520942<br />4. Trần Vinh - 23521797 |
-| Đề tài | Online Banking Application |
-| Repository | [GitHub](https://github.com/KuroNekoW/Online-banking-app) |
+| Thông tin        | Nội dung                                                                                                                                        |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Môn học         | SE113.R11 - Software Testing                                                                                                                     |
+| Nhóm thực hiện | Nhóm 5                                                                                                                                          |
+| Thành viên      | 1. Nguyễn Phùng Gia Đạt - 23520259<br />2. Dương Nhật Hào - 23520445<br />3. Nguyễn Quang Minh - 23520942<br />4. Trần Vinh - 23521797 |
+| Đề tài         | Online Banking Application                                                                                                                       |
+| Repository        | [GitHub](https://github.com/KuroNekoW/Online-banking-app)                                                                                         |
 
 Ứng dụng mô phỏng hệ thống ngân hàng trực tuyến, hỗ trợ quản lý tài khoản, chuyển tiền, xác thực OTP, quản lý giao dịch và các chức năng quản trị.
 
@@ -40,21 +40,21 @@ Dự án được xây dựng phục vụ mục đích học tập và kiểm th
 
 ## 3. Công nghệ sử dụng
 
-| Thành phần | Công nghệ |
-| --- | --- |
-| Frontend | Flutter, Dart, Provider |
-| Backend | Python, FastAPI, Uvicorn |
-| Database | PostgreSQL, SQLAlchemy, Alembic |
-| Authentication | JWT, Argon2, OTP |
-| Web Server | Nginx |
-| Email Testing | Mailpit |
-| Infrastructure | Docker, Docker Compose |
-| Unit Testing | NUnit 4.3.2, NUnitLite, C# (.NET 8), Python 3.12, unittest.mock và SQLite trong bộ nhớ |
-| Automation Testing | pytest, FastAPI TestClient, PostgreSQL và Docker Compose |
-| Code Coverage | Coverage.py, pytest-cov và phân tích đường đi bằng Python |
-| Báo cáo kiểm thử | NUnit XML, JSON, HTML và Excel (openpyxl) |
-| Frontend Testing | Flutter Test, Integration Test |
-| Security Testing | ZAP |
+| Thành phần         | Công nghệ                                                                               |
+| -------------------- | ----------------------------------------------------------------------------------------- |
+| Frontend             | Flutter, Dart, Provider                                                                   |
+| Backend              | Python, FastAPI, Uvicorn                                                                  |
+| Database             | PostgreSQL, SQLAlchemy, Alembic                                                           |
+| Authentication       | JWT, Argon2, OTP                                                                          |
+| Web Server           | Nginx                                                                                     |
+| Email Testing        | Mailpit                                                                                   |
+| Infrastructure       | Docker, Docker Compose                                                                    |
+| Unit Testing         | NUnit 4.3.2, NUnitLite, C# (.NET 8), Python 3.12, unittest.mock và SQLite trong bộ nhớ |
+| Automation Testing   | pytest, FastAPI TestClient, PostgreSQL và Docker Compose                                 |
+| Code Coverage        | Coverage.py, pytest-cov và phân tích đường đi bằng Python                         |
+| Báo cáo kiểm thử | NUnit XML, JSON, HTML và Excel (openpyxl)                                                |
+| Frontend Testing     | Flutter Test, Integration Test                                                            |
+| Security Testing     | ZAP                                                                                       |
 
 ## 4. Cấu trúc repository
 
@@ -76,17 +76,18 @@ Online-banking-app/
 
 Cài Git để tải repository. Chọn các công cụ tùy theo công việc cần thực hiện.
 
-| Công việc | Công cụ cần có |
-|---|---|
-| Chạy Backend, PostgreSQL và Mailpit | Docker Desktop với Docker Compose v2 |
-| Chạy ứng dụng Flutter | Flutter SDK (stable), Chrome hoặc Edge cho Web. Dùng Android Studio và Android SDK cho Android |
-| Chạy bộ NUnit | .NET SDK 8 và Python 3.12. Trên Windows, cài Python Launcher để dùng lệnh `py` |
-| Kiểm thử tự động Backend | Docker Desktop với Docker Compose v2 |
-| Kiểm thử bảo mật | OWASP ZAP và môi trường Flutter Web Release, Nginx, FastAPI |
+| Công việc                           | Công cụ cần có                                                                                |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| Chạy Backend, PostgreSQL và Mailpit | Docker Desktop với Docker Compose v2                                                             |
+| Chạy ứng dụng Flutter              | Flutter SDK (stable), Chrome hoặc Edge cho Web. Dùng Android Studio và Android SDK cho Android |
+| Chạy bộ NUnit                       | .NET SDK 8 và Python 3.12. Trên Windows, cài Python Launcher để dùng lệnh `py`           |
+| Kiểm thử tự động Backend         | Docker Desktop với Docker Compose v2                                                             |
+| Kiểm thử bảo mật                  | OWASP ZAP và môi trường Flutter Web Release, Nginx, FastAPI                                   |
 
 Nếu chỉ chạy NUnit, sau khi clone ở mục 6.1 có thể chuyển thẳng đến [mục 8.1](#nunit). Không cần khởi động các dịch vụ Docker.
 
 <a id="setup"></a>
+
 ## 6. Hướng dẫn cài đặt và khởi chạy
 
 Các lệnh dưới đây sử dụng PowerShell trên Windows.
@@ -167,13 +168,13 @@ Truy cập ứng dụng tại [http://127.0.0.1:5000](http://127.0.0.1:5000).
 
 ### 6.5. Địa chỉ các dịch vụ
 
-| Dịch vụ | Địa chỉ |
-| --- | --- |
-| Flutter Web Release | http://127.0.0.1:5000 |
-| Backend API | http://127.0.0.1:8000 |
-| Swagger UI | http://127.0.0.1:8000/docs |
-| Health Check | http://127.0.0.1:8000/health |
-| Mailpit (OTP) | http://127.0.0.1:8025 |
+| Dịch vụ           | Địa chỉ                   |
+| ------------------- | ---------------------------- |
+| Flutter Web Release | http://127.0.0.1:5000        |
+| Backend API         | http://127.0.0.1:8000        |
+| Swagger UI          | http://127.0.0.1:8000/docs   |
+| Health Check        | http://127.0.0.1:8000/health |
+| Mailpit (OTP)       | http://127.0.0.1:8025        |
 
 ### 6.6. Dừng ứng dụng
 
@@ -190,21 +191,23 @@ Nếu sử dụng Flutter Debug, nhấn `Ctrl + C` tại Terminal đang chạy F
 
 Khi bật `SEED_DEMO_DATA=true`, hệ thống khởi tạo các tài khoản khách hàng sau.
 
-| Email | Mật khẩu mặc định | Số tài khoản | Số dư ban đầu |
-| --- | --- | --- | ---: |
-| alice.demo@banking.local | DemoCustomer123! | 100000000001 | 1.000.000 VND |
-| bob.demo@banking.local | DemoCustomer123! | 100000000002 | 500.000 VND |
+| Email                    | Mật khẩu mặc định | Số tài khoản | Số dư ban đầu |
+| ------------------------ | ---------------------- | --------------- | ----------------: |
+| alice.demo@banking.local | DemoCustomer123!       | 100000000001    |     1.000.000 VND |
+| bob.demo@banking.local   | DemoCustomer123!       | 100000000002    |       500.000 VND |
 
 Mã OTP được gửi đến [Mailpit](http://127.0.0.1:8025) trong môi trường local.
 
 Số dư có thể thay đổi sau khi thực hiện giao dịch.
 
 <a id="testing"></a>
+
 ## 8. Kiểm thử phần mềm
 
 Mỗi nhóm lệnh dưới đây bắt đầu tại thư mục gốc `Online-banking-app/`. Mở terminal mới hoặc quay lại thư mục gốc trước khi chuyển sang bộ kiểm thử khác.
 
 <a id="nunit"></a>
+
 ### 8.1. Unit Testing – NUnit (Chương 7)
 
 NUnit đọc từng ca từ `Tests/cases.tsv`, gửi thao tác và dữ liệu đầu vào cho `bridge.py` để gọi mã nguồn Python trong `backend/app/`. C# giữ kết quả mong đợi và đối chiếu bằng `Assert.That`. Bộ kiểm thử gồm 192 ca cô lập và một ca tương tác với SQLite trong bộ nhớ.
@@ -234,7 +237,7 @@ Start-Process ".\reports\index.html"
 Start-Process ".\reports\Unit_Test_Report.xlsx"
 ```
 
-Đóng Excel trước lần chạy tiếp theo. Script chuyển báo cáo cũ vào `reports-<timestamp>/`. Xem [hướng dẫn NUnit và phân tích 17 đường đi](unit%20testing/README.md) để đối chiếu từng quyết định với mã Test Case.
+Đóng Excel trước lần chạy tiếp theo. Script chuyển báo cáo cũ vào `reports-<timestamp>/`. Xem [hướng dẫn NUnit và phân tích 17 đường đi](<unit%20testing/UT_README.md>) để đối chiếu từng quyết định với mã Test Case.
 
 ### 8.2. Flutter Testing
 
@@ -268,45 +271,46 @@ if ($testExit -ne 0) { throw "Automation Testing failed ($testExit)" }
 
 Kết quả được lưu trong thư mục `automation testing/reports/`.
 
-Hướng dẫn chi tiết: [Automation Testing](automation%20testing/AT_README.md).
+Hướng dẫn chi tiết: [Automation Testing](<automation%20testing/AT_README.md>).
 
 ### 8.4. Security Testing (Chương 9)
 
 Sử dụng ZAP để thực hiện kiểm thử bảo mật thụ động trên môi trường Flutter Web Release, Nginx và FastAPI.
 
-Hướng dẫn chi tiết: [Security Testing](security%20testing/ST_README.md).
+Hướng dẫn chi tiết: [Security Testing](<security%20testing/ST_README.md>).
 
 <a id="results"></a>
+
 ## 9. Kết quả kiểm thử tham chiếu
 
 ### 9.1. Unit Testing – NUnit
 
 Lần chạy trên Windows ngày 26/12/2026 ghi nhận **193/193 ca đạt** trong **10,118 giây** theo NUnitLite. Không có ca thất bại, bị bỏ qua hoặc chưa xác định kết quả. Thời gian này chỉ tính phần thực thi NUnit.
 
-| Nhóm | Bảo mật | OTP | Schema xác thực | Schema ngân hàng | Khách hàng | Chuyển tiền |
-|---|---:|---:|---:|---:|---:|---:|
-| Số ca đạt | 9/9 | 33/33 | 66/66 | 66/66 | 6/6 | 13/13 |
+| Nhóm        | Bảo mật |   OTP | Schema xác thực | Schema ngân hàng | Khách hàng | Chuyển tiền |
+| ------------ | --------: | ----: | ----------------: | -----------------: | -----------: | ------------: |
+| Số ca đạt |       9/9 | 33/33 |             66/66 |              66/66 |          6/6 |         13/13 |
 
-| Chỉ số | Đạt / Tổng | Tỷ lệ | Phạm vi |
-|---|---:|---:|---|
-| Statement Coverage | 232/232 | 100% | Câu lệnh trong phạm vi đơn vị |
-| Branch Coverage | 50/50 | 100% | Nhánh trong phạm vi đơn vị |
-| Combined Coverage | 282/282 | 100% | Tổng số câu lệnh và nhánh |
-| Function Coverage | 17/17 | 100% | Hàm có ít nhất một dòng trong thân hàm được thực thi |
-| Condition Coverage | 34/34 | 100% | Hai kết quả của 17 điều kiện thành phần trên ba hàm |
-| Decision Coverage | 28/28 | 100% | Hai kết quả của 14 quyết định trên ba hàm |
-| Basis Path Coverage | 17/17 | 100% | Ba hàm, tính cả ca tương tác SQLite |
+| Chỉ số            | Đạt / Tổng | Tỷ lệ | Phạm vi                                                         |
+| ------------------- | ------------: | ------: | ---------------------------------------------------------------- |
+| Statement Coverage  |       232/232 |    100% | Câu lệnh trong phạm vi đơn vị                              |
+| Branch Coverage     |         50/50 |    100% | Nhánh trong phạm vi đơn vị                                  |
+| Combined Coverage   |       282/282 |    100% | Tổng số câu lệnh và nhánh                                  |
+| Function Coverage   |         17/17 |    100% | Hàm có ít nhất một dòng trong thân hàm được thực thi |
+| Condition Coverage  |         34/34 |    100% | Hai kết quả của 17 điều kiện thành phần trên ba hàm    |
+| Decision Coverage   |         28/28 |    100% | Hai kết quả của 14 quyết định trên ba hàm                |
+| Basis Path Coverage |         17/17 |    100% | Ba hàm, tính cả ca tương tác SQLite                        |
 
 **Phạm vi đơn vị** gồm toàn bộ `core/security.py`, `services/otp.py`, `schemas/auth.py`, `schemas/banking.py` và năm hàm API trong `backend/app/`. Hai hàm của `api/customer.py` là `account_balance`, `own_account`. Ba hàm của `api/transfers.py` là `serialize`, `get_own_transfer`, `validate_source`.
 
 **Đọc kết quả đường đi.** Mỗi `if` được tính là một quyết định trong đồ thị luồng điều khiển. Các toán hạng được đánh giá riêng ở Condition Coverage.
 
-| Hàm | V(G) | 192 ca cô lập | Thêm UT-OTP-033 |
-|---|---:|---:|---:|
-| `normalize_full_name` | 3 | 3/3 | 3/3 |
-| `validate_source` | 5 | 5/5 | 5/5 |
-| `verify_otp` | 9 | 8/9 | 9/9 |
-| **Tổng** | **17** | **16/17** | **17/17** |
+| Hàm                    |         V(G) | 192 ca cô lập | Thêm UT-OTP-033 |
+| ----------------------- | -----------: | --------------: | ---------------: |
+| `normalize_full_name` |            3 |             3/3 |              3/3 |
+| `validate_source`     |            5 |             5/5 |              5/5 |
+| `verify_otp`          |            9 |             8/9 |              9/9 |
+| **Tổng**         | **17** | **16/17** |  **17/17** |
 
 Ca `UT-OTP-033` dùng hai phiên SQLAlchemy trên SQLite theo thứ tự xác định. Sau khi phiên đầu ghi nhận lần nhập sai thứ năm, phiên thứ hai gửi lại OTP với dịch vụ email giả lập. Phiên đầu đọc lại trạng thái đã thay đổi và vẫn từ chối mã sai bằng HTTP 400. Đường đi bổ sung này giúp kiểm tra hành vi tải lại dữ liệu sau commit. Khả năng xử lý đồng thời trên PostgreSQL cần được đánh giá riêng.
 
@@ -314,17 +318,17 @@ Ca `UT-OTP-033` dùng hai phiên SQLAlchemy trên SQLite theo thứ tự xác đ
 
 ### 9.2. Automation Testing
 
-| Chỉ số | Kết quả |
-| --- | ---: |
-| Total Test Cases | 178 |
-| Passed | 178 |
-| Failed | 0 |
-| Error | 0 |
-| Skipped | 0 |
-| Pass Rate | 100% |
-| Statement Coverage | 100% |
-| Branch Coverage | 100% |
-| Combined Coverage | 100% |
+| Chỉ số           | Kết quả |
+| ------------------ | --------: |
+| Total Test Cases   |       178 |
+| Passed             |       178 |
+| Failed             |         0 |
+| Error              |         0 |
+| Skipped            |         0 |
+| Pass Rate          |      100% |
+| Statement Coverage |      100% |
+| Branch Coverage    |      100% |
+| Combined Coverage  |      100% |
 
 Bộ pytest gồm 178 ca thuộc 17 nhóm, sử dụng PostgreSQL kiểm thử riêng. Phạm vi đo trong `backend/app/` ghi nhận 1.106/1.106 câu lệnh và 230/230 nhánh. Đây là lần đo riêng với phạm vi khác bộ NUnit ở mục 9.1.
 
@@ -332,34 +336,35 @@ Hai ca `BEN-011` và `BEN-012` phát hiện lỗi khi cập nhật trùng ngư�
 
 ### 9.3. Security Testing
 
-| Risk Level | Số nhóm cảnh báo |
-| --- | ---: |
-| High | 0 |
-| Medium | 0 |
-| Low | 1 |
-| Informational | 3 |
-| Tổng cộng | 4 |
+| Risk Level    | Số nhóm cảnh báo |
+| ------------- | -------------------: |
+| High          |                    0 |
+| Medium        |                    0 |
+| Low           |                    1 |
+| Informational |                    3 |
+| Tổng cộng   |                    4 |
 
 Kết quả được ghi nhận từ báo cáo ZAP 2.17.0 trong phạm vi kiểm thử thụ động.
 
 Cảnh báo mức Low liên quan đến địa chỉ IP nội bộ trong tài nguyên Flutter Web. Ba nhóm Informational liên quan đến dữ liệu trong localStorage, đặc điểm ứng dụng Web và cơ chế quản lý phiên. Cần đánh giá từng cảnh báo theo môi trường triển khai.
 
 <a id="troubleshooting"></a>
+
 ## 10. Xử lý sự cố
 
-| Vấn đề | Cách xử lý |
-| --- | --- |
-| Docker không hoạt động | Kiểm tra Docker Desktop |
-| Backend không kết nối được | Chạy `docker compose logs api` tại thư mục gốc |
-| Cổng dịch vụ bị trùng | Kiểm tra các cổng 5000, 8000, 8025 và 5432 |
-| Không nhận được OTP | Kiểm tra Mailpit tại cổng 8025 |
-| Flutter không nhận thiết bị | Chạy `flutter doctor` và `flutter devices` |
-| Android Emulator không kết nối API | Sử dụng `http://10.0.2.2:8000` |
-| Không xuất được báo cáo Excel | Đóng file Excel trước khi chạy lại |
-| Nginx không khởi động | Kiểm tra thư mục `app/build/web` đã được tạo |
+| Vấn đề                                                                | Cách xử lý                                                                                             |
+| ------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
+| Docker không hoạt động                                               | Kiểm tra Docker Desktop                                                                                  |
+| Backend không kết nối được                                         | Chạy `docker compose logs api` tại thư mục gốc                                                     |
+| Cổng dịch vụ bị trùng                                               | Kiểm tra các cổng 5000, 8000, 8025 và 5432                                                            |
+| Không nhận được OTP                                                 | Kiểm tra Mailpit tại cổng 8025                                                                         |
+| Flutter không nhận thiết bị                                          | Chạy `flutter doctor` và `flutter devices`                                                          |
+| Android Emulator không kết nối API                                    | Sử dụng `http://10.0.2.2:8000`                                                                        |
+| Không xuất được báo cáo Excel                                     | Đóng file Excel trước khi chạy lại                                                                  |
+| Nginx không khởi động                                                | Kiểm tra thư mục `app/build/web` đã được tạo                                                   |
 | NUnit báo Passed nhưng Test Count bằng 0 hoặc thiếu `actual.json` | Kiểm tra `Tests/cases.tsv` có 194 dòng gồm tiêu đề và 193 ca. Xem phần khôi phục bên dưới |
-| Linux không tìm thấy solution | Tên file phải khớp `Banking.sln` trong `run.py`, kể cả chữ hoa và chữ thường |
-| Basis Path chỉ đạt 16/17 | Kiểm tra ca `UT-OTP-033`, file `refresh_case.py` và vết thực thi trong `reports/paths.json` |
+| Linux không tìm thấy solution                                         | Tên file phải khớp `Banking.sln` trong `run.py`, kể cả chữ hoa và chữ thường                |
+| Basis Path chỉ đạt 16/17                                              | Kiểm tra ca `UT-OTP-033`, file `refresh_case.py` và vết thực thi trong `reports/paths.json`     |
 
 ### Khôi phục dữ liệu NUnit
 
@@ -381,16 +386,17 @@ if (Test-Path .\Tests\cases.tsv) {
 ```
 
 <a id="guides"></a>
+
 ## 11. Tài liệu liên quan
 
-| Tài liệu | Đường dẫn |
-| --- | --- |
-| Frontend Guide | [FE_README.md](app/FE_README.md) |
-| Flutter Integration Testing | [IT_README.md](app/integration_test/IT_README.md) |
-| Unit Testing (NUnit) | [README.md](unit%20testing/README.md) |
-| Automation Testing | [AT_README.md](automation%20testing/AT_README.md) |
-| Security Testing | [ST_README.md](security%20testing/ST_README.md) |
-| Database ERD | [database-erd.puml](docs/database-erd.puml) |
+| Tài liệu                  | Đường dẫn                                      |
+| --------------------------- | -------------------------------------------------- |
+| Frontend Guide              | [FE_README.md](app/FE_README.md)                    |
+| Flutter Integration Testing | [IT_README.md](app/integration_test/IT_README.md)   |
+| Unit Testing (NUnit)        | [UT_README.md](<unit%20testing/UT_README.md>)       |
+| Automation Testing          | [AT_README.md](<automation%20testing/AT_README.md>) |
+| Security Testing            | [ST_README.md](<security%20testing/ST_README.md>)   |
+| Database ERD                | [database-erd.puml](docs/database-erd.puml)         |
 
 ## 12. Lưu ý
 

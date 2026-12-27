@@ -26,7 +26,7 @@ Trong 65 ca đạt, 47 ca có kết quả ở mức API và dữ liệu, 18 ca d
 
 | Bộ kiểm thử                                   |          Kết quả | Phạm vi và minh chứng                                                                                                           |
 | ------------------------------------------------ | -----------------: | ---------------------------------------------------------------------------------------------------------------------------------- |
-| [NUnit](<../unit%20testing/README.md>)            |      193/193 đạt | 192 ca cô lập và 1 ca tương tác SQLite. Ca UT-OTP-033 giúp hoàn tất 17/17 đường độc lập trên 3 hàm.               |
+| [NUnit](<../unit%20testing/UT_README.md>)         |      193/193 đạt | 192 ca cô lập và 1 ca tương tác SQLite. Ca UT-OTP-033 giúp hoàn tất 17/17 đường độc lập trên 3 hàm.               |
 | [Pytest](<../automation%20testing/AT_README.md>)  |      178/178 đạt | 17 nhóm API trên PostgreSQL kiểm thử. BEN-011 và BEN-012 đã đạt sau khi sửa lỗi cập nhật trùng người thụ hưởng. |
 | [Flutter](../app/integration_test/IT_README.md)   |        72/72 đạt | 30 ca DayInMonth, 38 ca CheckDate và 4 ca tích hợp giao diện.                                                                  |
 | [OWASP ZAP](<../security%20testing/ST_README.md>) | 4 nhóm cảnh báo | Quét thụ động ghi nhận 1 Low và 3 Informational. Không ghi nhận High hoặc Medium trong phạm vi quét.                    |
